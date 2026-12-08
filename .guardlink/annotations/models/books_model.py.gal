@@ -1,0 +1,7 @@
+@source file:models/books_model.py line:6 symbol:Book
+@handles secrets on #books
+@flows #api -> #books via sqlalchemy -- "books table: unique book_title, secret_content, owning user_id"
+@comment -- "book_title is globally unique, which makes titles usable as guessable object keys for #bola in api_views/books.py get_by_title"
+
+@source file:models/books_model.py line:27 symbol:get_all_books
+@flows #books -> #api via Book.json -- "Every book title with its owner's username; no secret_content"

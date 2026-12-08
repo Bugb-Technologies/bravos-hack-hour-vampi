@@ -1,0 +1,4747 @@
+{
+  "version": "1.2.0",
+  "project": "vampi",
+  "generated_at": "2026-12-08T04:50:49.872Z",
+  "source_files": 12,
+  "annotations_parsed": 108,
+  "annotated_files": [
+    ".guardlink/definitions.py",
+    "api_views/__init__.py",
+    "api_views/books.py",
+    "api_views/json_schemas.py",
+    "api_views/main.py",
+    "api_views/users.py",
+    "app.py",
+    "config.py",
+    "models/__init__.py",
+    "models/books_model.py",
+    "models/user_model.py"
+  ],
+  "unannotated_files": [
+    "database/__init__.py"
+  ],
+  "assets": [
+    {
+      "path": [
+        "Client",
+        "Browser"
+      ],
+      "id": "client",
+      "description": "API caller outside the service boundary",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 5,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "path": [
+        "VAmPI",
+        "API"
+      ],
+      "id": "api",
+      "description": "Connexion REST API on a loopback-published Docker container",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 6,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "path": [
+        "VAmPI",
+        "Users"
+      ],
+      "id": "users",
+      "description": "Synthetic user records in SQLite",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 7,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "path": [
+        "VAmPI",
+        "SupportExport"
+      ],
+      "id": "export",
+      "description": "New demo support export, intended for administrators",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 8,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "path": [
+        "VAmPI",
+        "Books"
+      ],
+      "id": "books",
+      "description": "Per-user book records whose secret_content is meant for the owner only",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 9,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "path": [
+        "VAmPI",
+        "Auth"
+      ],
+      "id": "auth",
+      "description": "Login, HS256 JWT issue and verification",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 10,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "path": [
+        "VAmPI",
+        "Config"
+      ],
+      "id": "config",
+      "description": "Flask/Connexion application configuration, including the JWT signing key",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 11,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    }
+  ],
+  "threats": [
+    {
+      "name": "Missing_Authentication",
+      "canonical_name": "missing_authentication",
+      "id": "missing-authn",
+      "severity": "high",
+      "external_refs": [
+        "cwe:CWE-306"
+      ],
+      "description": "An anonymous caller retrieves the support export",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 12,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "SQL_Injection",
+      "canonical_name": "sql_injection",
+      "id": "sqli",
+      "severity": "critical",
+      "external_refs": [
+        "cwe:CWE-89"
+      ],
+      "description": "Caller-controlled text is interpolated into a raw SQL statement",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 13,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Broken_Object_Level_Authorization",
+      "canonical_name": "broken_object_level_authorization",
+      "id": "bola",
+      "severity": "high",
+      "external_refs": [
+        "cwe:CWE-639"
+      ],
+      "description": "A caller reads another user's object by guessing its key",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 14,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Mass_Assignment",
+      "canonical_name": "mass_assignment",
+      "id": "mass-assignment",
+      "severity": "high",
+      "external_refs": [
+        "cwe:CWE-915"
+      ],
+      "description": "A caller sets a privileged model field such as admin through the request body",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 15,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Hardcoded_Signing_Key",
+      "canonical_name": "hardcoded_signing_key",
+      "id": "weak-jwt-key",
+      "severity": "critical",
+      "external_refs": [
+        "cwe:CWE-321"
+      ],
+      "description": "A constant, guessable JWT signing key lets anyone forge tokens for any user",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 16,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "User_Enumeration",
+      "canonical_name": "user_enumeration",
+      "id": "user-enum",
+      "severity": "medium",
+      "external_refs": [
+        "cwe:CWE-204"
+      ],
+      "description": "Distinct responses reveal which usernames exist",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 17,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Credential_Brute_Force",
+      "canonical_name": "credential_brute_force",
+      "id": "brute-force",
+      "severity": "medium",
+      "external_refs": [
+        "cwe:CWE-307"
+      ],
+      "description": "Unlimited password guesses against login",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 18,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Excessive_Data_Exposure",
+      "canonical_name": "excessive_data_exposure",
+      "id": "excessive-data",
+      "severity": "high",
+      "external_refs": [
+        "cwe:CWE-213"
+      ],
+      "description": "An endpoint returns sensitive fields the caller should never see",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 19,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Unauthorized_Password_Change",
+      "canonical_name": "unauthorized_password_change",
+      "id": "pw-takeover",
+      "severity": "critical",
+      "external_refs": [
+        "cwe:CWE-862"
+      ],
+      "description": "A signed-in caller changes another user's password",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 20,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Regex_Denial_of_Service",
+      "canonical_name": "regex_denial_of_service",
+      "id": "redos",
+      "severity": "medium",
+      "external_refs": [
+        "cwe:CWE-1333"
+      ],
+      "description": "A crafted string drives catastrophic regex backtracking",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 21,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Plaintext_Password_Storage",
+      "canonical_name": "plaintext_password_storage",
+      "id": "plaintext-passwords",
+      "severity": "high",
+      "external_refs": [
+        "cwe:CWE-256"
+      ],
+      "description": "Passwords are stored and compared in clear text",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 22,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Unauthenticated_Database_Reset",
+      "canonical_name": "unauthenticated_database_reset",
+      "id": "unauth-db-reset",
+      "severity": "high",
+      "external_refs": [
+        "cwe:CWE-306"
+      ],
+      "description": "An anonymous caller drops and reseeds the database",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 23,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Unauthorized_User_Deletion",
+      "canonical_name": "unauthorized_user_deletion",
+      "id": "unauth-user-delete",
+      "severity": "high",
+      "external_refs": [
+        "cwe:CWE-862"
+      ],
+      "description": "A non-admin deletes a user account",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 24,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Default_Credentials",
+      "canonical_name": "default_credentials",
+      "id": "default-creds",
+      "severity": "high",
+      "external_refs": [
+        "cwe:CWE-1392"
+      ],
+      "description": "Seeded accounts, including an administrator, ship with known passwords",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 25,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Response_Injection",
+      "canonical_name": "response_injection",
+      "id": "json-injection",
+      "severity": "low",
+      "external_refs": [
+        "cwe:CWE-116"
+      ],
+      "description": "Unescaped text is concatenated into a JSON response body",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 26,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Debug_Console_Exposure",
+      "canonical_name": "debug_console_exposure",
+      "id": "debug-console",
+      "severity": "high",
+      "external_refs": [
+        "cwe:CWE-489"
+      ],
+      "description": "The Werkzeug debugger is enabled on an interface reachable by callers",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 27,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    }
+  ],
+  "controls": [
+    {
+      "name": "Admin_Authentication",
+      "canonical_name": "admin_authentication",
+      "id": "admin-auth",
+      "description": "Validate the bearer token and require the admin flag",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 28,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Bearer_Token_Validation",
+      "canonical_name": "bearer_token_validation",
+      "id": "token-auth",
+      "description": "token_validator plus User.decode_auth_token: HS256 signature and exp checked before a handler acts",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 29,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    }
+  ],
+  "actors": [
+    {
+      "name": "Anonymous",
+      "canonical_name": "anonymous",
+      "id": "guest",
+      "description": "An unauthenticated API caller",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 2,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Administrator",
+      "canonical_name": "administrator",
+      "id": "admin",
+      "description": "A seeded lab administrator",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 3,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Member",
+      "canonical_name": "member",
+      "id": "member",
+      "description": "A signed-in non-admin user holding a valid bearer token",
+      "location": {
+        "file": ".guardlink/definitions.py",
+        "line": 4,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 30,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "first-node"
+        }
+      }
+    },
+    {
+      "name": "Claude_Code",
+      "canonical_name": "claude_code",
+      "id": "claude-code",
+      "description": "Claude Code: loads .claude/settings.json, .mcp.json, CLAUDE.md and .claude/{rules,skills,commands,agents}",
+      "location": {
+        "file": ".mcp.json",
+        "line": 1
+      },
+      "origin": "agent-config"
+    }
+  ],
+  "entitlements": [],
+  "reaches": [
+    {
+      "actor": "#claude-code",
+      "agent": true,
+      "capability": "mcp.guardlink",
+      "canonical_capability": "mcp.guardlink",
+      "asset": "#mcp-guardlink",
+      "description": "MCP server 'guardlink' (stdio: guardlink mcp); each tool call asks",
+      "location": {
+        "file": ".mcp.json",
+        "line": 3,
+        "binding": "/mcpServers/guardlink"
+      },
+      "origin": "agent-config",
+      "source": {
+        "harness": "claude-code",
+        "file_kind": "mcp",
+        "pointer": "/mcpServers/guardlink",
+        "raw": "guardlink",
+        "scope": "root",
+        "gated": true,
+        "loaded_when": [
+          "after-trust",
+          "headless"
+        ],
+        "semantics": {
+          "table": "claude-code@2026-10",
+          "rule": "mcp-server",
+          "doc": "https://code.claude.com/docs/en/mcp"
+        }
+      }
+    },
+    {
+      "actor": "#claude-code",
+      "agent": true,
+      "capability": "mcp.cxg",
+      "canonical_capability": "mcp.cxg",
+      "asset": "#mcp-cxg",
+      "description": "MCP server 'cxg' (stdio: cxg mcp); each tool call asks",
+      "location": {
+        "file": ".mcp.json",
+        "line": 9,
+        "binding": "/mcpServers/cxg"
+      },
+      "origin": "agent-config",
+      "source": {
+        "harness": "claude-code",
+        "file_kind": "mcp",
+        "pointer": "/mcpServers/cxg",
+        "raw": "cxg",
+        "scope": "root",
+        "gated": true,
+        "loaded_when": [
+          "after-trust",
+          "headless"
+        ],
+        "semantics": {
+          "table": "claude-code@2026-10",
+          "rule": "mcp-server",
+          "doc": "https://code.claude.com/docs/en/mcp"
+        }
+      }
+    },
+    {
+      "actor": "#claude-code",
+      "agent": true,
+      "capability": "mcp.codegraph",
+      "canonical_capability": "mcp.codegraph",
+      "asset": "#mcp-codegraph",
+      "description": "MCP server 'codegraph' (stdio: bravos graph mcp); each tool call asks",
+      "location": {
+        "file": ".mcp.json",
+        "line": 15,
+        "binding": "/mcpServers/codegraph"
+      },
+      "origin": "agent-config",
+      "source": {
+        "harness": "claude-code",
+        "file_kind": "mcp",
+        "pointer": "/mcpServers/codegraph",
+        "raw": "codegraph",
+        "scope": "root",
+        "gated": true,
+        "loaded_when": [
+          "after-trust",
+          "headless"
+        ],
+        "semantics": {
+          "table": "claude-code@2026-10",
+          "rule": "mcp-server",
+          "doc": "https://code.claude.com/docs/en/mcp"
+        }
+      }
+    }
+  ],
+  "effects": [
+    {
+      "effect": "execute",
+      "asset": "#dev-workstation",
+      "identity": "#developer-session",
+      "description": "SessionStart [startup|resume|clear|compact] runs `node \"${CLAUDE_PROJECT_DIR}/.bravos/hooks/session-start.mjs\" --harness claude` automatically; it does: local commands only",
+      "location": {
+        "file": ".claude/settings.json",
+        "line": 9,
+        "binding": "/hooks/SessionStart/0/hooks/0/command"
+      },
+      "origin": "agent-config",
+      "source": {
+        "harness": "claude-code",
+        "file_kind": "claude-settings",
+        "pointer": "/hooks/SessionStart/0/hooks/0/command",
+        "raw": "node \"${CLAUDE_PROJECT_DIR}/.bravos/hooks/session-start.mjs\" --harness claude",
+        "scope": "root",
+        "gated": false,
+        "loaded_when": [
+          "after-trust",
+          "headless"
+        ],
+        "semantics": {
+          "table": "claude-code@2026-10",
+          "rule": "hook",
+          "admits": [
+            "arbitrary-execution"
+          ],
+          "doc": "https://code.claude.com/docs/en/hooks#workspace-trust"
+        }
+      }
+    },
+    {
+      "effect": "execute",
+      "asset": "#dev-workstation",
+      "identity": "#developer-session",
+      "description": "PreToolUse [Bash] runs `node \"${CLAUDE_PROJECT_DIR}/.bravos/hooks/pre-pr.mjs\"` automatically; it does: local commands only",
+      "location": {
+        "file": ".claude/settings.json",
+        "line": 21,
+        "binding": "/hooks/PreToolUse/0/hooks/0/command"
+      },
+      "origin": "agent-config",
+      "source": {
+        "harness": "claude-code",
+        "file_kind": "claude-settings",
+        "pointer": "/hooks/PreToolUse/0/hooks/0/command",
+        "raw": "node \"${CLAUDE_PROJECT_DIR}/.bravos/hooks/pre-pr.mjs\"",
+        "scope": "root",
+        "gated": false,
+        "loaded_when": [
+          "after-trust",
+          "headless"
+        ],
+        "semantics": {
+          "table": "claude-code@2026-10",
+          "rule": "hook",
+          "admits": [
+            "arbitrary-execution"
+          ],
+          "doc": "https://code.claude.com/docs/en/hooks#workspace-trust"
+        }
+      }
+    },
+    {
+      "effect": "execute",
+      "asset": "#dev-workstation",
+      "identity": "#developer-session",
+      "description": "Stop runs `node \"${CLAUDE_PROJECT_DIR}/.bravos/hooks/autopilot.mjs\"` automatically; it does: local commands only",
+      "location": {
+        "file": ".claude/settings.json",
+        "line": 32,
+        "binding": "/hooks/Stop/0/hooks/0/command"
+      },
+      "origin": "agent-config",
+      "source": {
+        "harness": "claude-code",
+        "file_kind": "claude-settings",
+        "pointer": "/hooks/Stop/0/hooks/0/command",
+        "raw": "node \"${CLAUDE_PROJECT_DIR}/.bravos/hooks/autopilot.mjs\"",
+        "scope": "root",
+        "gated": false,
+        "loaded_when": [
+          "after-trust",
+          "headless"
+        ],
+        "semantics": {
+          "table": "claude-code@2026-10",
+          "rule": "hook",
+          "admits": [
+            "arbitrary-execution"
+          ],
+          "doc": "https://code.claude.com/docs/en/hooks#workspace-trust"
+        }
+      }
+    }
+  ],
+  "gates": [],
+  "mitigations": [
+    {
+      "asset": "#users",
+      "threat": "#unauth-user-delete",
+      "control": "#admin-auth",
+      "description": "delete_user returns 401 on a token_validator error and 'Only Admins may delete users!' unless the token subject's user.admin is true, before User.delete_user runs",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 206,
+        "parent_symbol": "delete_user",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 54,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "delete_user",
+          "start_line": 206,
+          "end_line": 222,
+          "hash": "sha256-v1:949c912a7ec7cf597108e432fe7a8a472d7a9be27836bdeb1893e20e718a78cc"
+        }
+      }
+    }
+  ],
+  "exposures": [
+    {
+      "asset": "#books",
+      "threat": "#bola",
+      "severity": "high",
+      "external_refs": [
+        "cwe:CWE-639"
+      ],
+      "description": "With vuln=1 get_by_title checks only that the token is valid, then queries Book by book_title without filtering on the token's user, and returns secret_content; titles are listed publicly by GET /books/v1, so any member reads every user's secret. high: one self-registered account reads all owner-only secrets",
+      "location": {
+        "file": "api_views/books.py",
+        "line": 45,
+        "parent_symbol": "get_by_title",
+        "origin_file": ".guardlink/annotations/api_views/books.py.gal",
+        "origin_line": 12,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "get_by_title",
+          "start_line": 45,
+          "end_line": 72,
+          "hash": "sha256-v1:24ac36e3caf7098ab8fee9a1bf9bb247bb90e6e5a734e306bbfe5435379f8116"
+        }
+      }
+    },
+    {
+      "asset": "#users",
+      "threat": "#unauth-db-reset",
+      "severity": "high",
+      "external_refs": [
+        "cwe:CWE-306"
+      ],
+      "description": "populate_db runs db.drop_all(), db.create_all() and User.init_db_users() for any anonymous GET /createdb, wiping all users and books and restoring the seeded admin password. high: unauthenticated destruction of all data",
+      "location": {
+        "file": "api_views/main.py",
+        "line": 6,
+        "parent_symbol": "populate_db",
+        "origin_file": ".guardlink/annotations/api_views/main.py.gal",
+        "origin_line": 4,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "populate_db",
+          "start_line": 6,
+          "end_line": 12,
+          "hash": "sha256-v1:44ec64420578aa1fc224986e46f3c9f95040678fbae20af9ea3359f02e4bb000"
+        }
+      }
+    },
+    {
+      "asset": "#api",
+      "threat": "#json-injection",
+      "severity": "low",
+      "external_refs": [
+        "cwe:CWE-116"
+      ],
+      "description": "error_message_helper concatenates msg into a JSON string without escaping; register_user and login_user pass jsonschema exc.message, which can echo caller input, so a quote breaks the response body. low: reflected into the caller's own response only",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 12,
+        "parent_symbol": "error_message_helper",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 2,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "error_message_helper",
+          "start_line": 12,
+          "end_line": 16,
+          "hash": "sha256-v1:76c9f5fefd9c206f7c72e016a62c4c1a608abfcedf784c8e9b0e2b64da7e3064"
+        }
+      }
+    },
+    {
+      "asset": "#users",
+      "threat": "#excessive-data",
+      "severity": "high",
+      "external_refs": [
+        "cwe:CWE-213"
+      ],
+      "description": "debug() returns User.get_all_users_debug() to any anonymous caller: every password and admin flag. high: unauthenticated, hands out credentials",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 24,
+        "parent_symbol": "debug",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 13,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "debug",
+          "start_line": 24,
+          "end_line": 26,
+          "hash": "sha256-v1:8cfca4fd17e4187b7096bb38dce385b95be0d87aa96abccd78227c532bd20c8e"
+        }
+      }
+    },
+    {
+      "asset": "#users",
+      "threat": "#mass-assignment",
+      "severity": "high",
+      "external_refs": [
+        "cwe:CWE-915"
+      ],
+      "description": "With vuln=1 register_user copies request_data['admin'] into User(admin=...); register_user_schema does not forbid extra properties, so an anonymous caller registers an administrator. high: unauthenticated privilege escalation",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 52,
+        "parent_symbol": "register_user",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 28,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "register_user",
+          "start_line": 52,
+          "end_line": 82,
+          "hash": "sha256-v1:9e0777833527507b07070453b5b38244a777a55293ffa8fcd06d0a570fc8a859"
+        }
+      }
+    },
+    {
+      "asset": "#auth",
+      "threat": "#user-enum",
+      "severity": "medium",
+      "external_refs": [
+        "cwe:CWE-204"
+      ],
+      "description": "With vuln=1 login_user answers 'Username does not exist' vs 'Password is not correct for the given username.', both with HTTP 200, so an anonymous caller learns which usernames exist. medium: unauthenticated, leaks identifiers not secrets",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 85,
+        "parent_symbol": "login_user",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 34,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "login_user",
+          "start_line": 85,
+          "end_line": 114,
+          "hash": "sha256-v1:ba594668f25abae7e8df27491c3294d9e6cdbcb073a29e5f0fe990d9f89ec6c8"
+        }
+      }
+    },
+    {
+      "asset": "#auth",
+      "threat": "#brute-force",
+      "severity": "medium",
+      "external_refs": [
+        "cwe:CWE-307"
+      ],
+      "description": "login_user has no attempt counter, delay or lockout; combined with #user-enum and the seeded weak passwords an anonymous caller can guess credentials. medium: unauthenticated, rate bounded only by the network",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 85,
+        "parent_symbol": "login_user",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 35,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "login_user",
+          "start_line": 85,
+          "end_line": 114,
+          "hash": "sha256-v1:ba594668f25abae7e8df27491c3294d9e6cdbcb073a29e5f0fe990d9f89ec6c8"
+        }
+      }
+    },
+    {
+      "asset": "#api",
+      "threat": "#redos",
+      "severity": "medium",
+      "external_refs": [
+        "cwe:CWE-1333"
+      ],
+      "description": "With vuln=1 update_email runs re.search with nested quantifiers ([-.\\w]*[0-9a-zA-Z])* and ([0-9a-zA-Z][-\\w]*[0-9a-zA-Z]\\.)+ on the caller's email; a long near-miss string backtracks catastrophically and ties up the worker. medium: needs any signed-in account, which self-registration gives",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 132,
+        "parent_symbol": "update_email",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 43,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "update_email",
+          "start_line": 132,
+          "end_line": 176,
+          "hash": "sha256-v1:b8008fd184f69b7074e1e2f62d6c48bf613d12ae1b1d92d09e33314a5dca802a"
+        }
+      }
+    },
+    {
+      "asset": "#users",
+      "threat": "#pw-takeover",
+      "severity": "critical",
+      "external_refs": [
+        "cwe:CWE-862"
+      ],
+      "description": "With vuln=1 update_password checks only that the token is valid, then loads User by the path username, not resp['sub'], and sets its password; any signed-in member resets the admin's password. critical: account takeover of every user from a self-registered account",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 179,
+        "parent_symbol": "update_password",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 49,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "update_password",
+          "start_line": 179,
+          "end_line": 203,
+          "hash": "sha256-v1:0ed1ec529f1696536c014fd451b04b6fc3b6cdd30c90a83a6133ba3b5d35d3a7"
+        }
+      }
+    },
+    {
+      "asset": "#api",
+      "threat": "#debug-console",
+      "severity": "high",
+      "external_refs": [
+        "cwe:CWE-489"
+      ],
+      "description": "Run as a script, app.py starts vuln_app.run(host='0.0.0.0', port=5000, debug=True); the upstream Dockerfile CMD is app.py, so the Werkzeug debugger and reloader face every caller that reaches the port. high: upstream image only; this lab's container entrypoint overrides debug=False",
+      "location": {
+        "file": "app.py",
+        "line": 17,
+        "parent_symbol": "__main__",
+        "origin_file": ".guardlink/annotations/app.py.gal",
+        "origin_line": 5,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 18,
+          "hash": "sha256-v1:ea90ec8a6b25c6b963525ff78b3a6fbabd4d85475b8acff4dc1b1f66aaf50c3c",
+          "reason": "no-sibling"
+        }
+      }
+    },
+    {
+      "asset": "#auth",
+      "threat": "#weak-jwt-key",
+      "severity": "critical",
+      "external_refs": [
+        "cwe:CWE-321"
+      ],
+      "description": "vuln_app.app.config['SECRET_KEY'] = 'random' is a constant in public source and is the HS256 key for encode_auth_token and decode_auth_token; anyone can forge a token with sub=admin and pass #token-auth and #admin-auth. critical: unauthenticated, defeats every token check",
+      "location": {
+        "file": "config.py",
+        "line": 13,
+        "parent_symbol": "SECRET_KEY",
+        "origin_file": ".guardlink/annotations/config.py.gal",
+        "origin_line": 6,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 28,
+          "hash": "sha256-v1:d86b2169f1d57bb7f1a49341d3f9821a5d1ec7eb29174796d5cee87d982c408a",
+          "reason": "no-sibling"
+        }
+      }
+    },
+    {
+      "asset": "#users",
+      "threat": "#plaintext-passwords",
+      "severity": "high",
+      "external_refs": [
+        "cwe:CWE-256"
+      ],
+      "description": "User.password is a plain String(128) column set directly from the request in __init__, and login_user compares it with ==; no hashing anywhere, so every read path (_debug, a SQLi dump, the support export) leaks usable passwords. high: multiplies the impact of every data leak",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 11,
+        "parent_symbol": "User",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 3,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "User",
+          "start_line": 11,
+          "end_line": 101,
+          "hash": "sha256-v1:941904b930adb6fff4650b447e08669b97118d0f55eccd0cd86c80ad31ff4f52"
+        }
+      }
+    },
+    {
+      "asset": "#users",
+      "threat": "#sqli",
+      "severity": "critical",
+      "external_refs": [
+        "cwe:CWE-89"
+      ],
+      "description": "With vuln=1 get_user builds f\"SELECT * FROM users WHERE username = '{username}'\" from the GET /users/v1/{username} path parameter and runs it via db.session.execute(text(...)); an anonymous caller injects SQL and can read the whole users table, passwords included. critical: unauthenticated, full credential dump",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 70,
+        "parent_symbol": "get_user",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 21,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "get_user",
+          "start_line": 70,
+          "end_line": 81,
+          "hash": "sha256-v1:80feffc89ef00aaba473f7d84dd5a4519fbe5c5beb55fa00f66271fd4a713e3e"
+        }
+      }
+    },
+    {
+      "asset": "#users",
+      "threat": "#default-creds",
+      "severity": "high",
+      "external_refs": [
+        "cwe:CWE-1392"
+      ],
+      "description": "init_db_users seeds name1/pass1, name2/pass2 and an admin account with password pass1 on every /createdb; anyone who reads the public upstream source logs in as administrator. high: unauthenticated admin access in any default deployment",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 98,
+        "parent_symbol": "init_db_users",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 31,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "init_db_users",
+          "start_line": 98,
+          "end_line": 101,
+          "hash": "sha256-v1:bbcf4fb2373ff3afd902aafc8c899e8eae2c06ac8317203d1cf0045c3deb5c8c"
+        }
+      }
+    }
+  ],
+  "confirmed": [],
+  "tickets": [],
+  "acceptances": [],
+  "transfers": [],
+  "flows": [
+    {
+      "source": "#client",
+      "target": "#api",
+      "mechanism": "GET./books/v1",
+      "route": {
+        "method": "GET",
+        "path": "/books/v1"
+      },
+      "description": "No token check; lists every book title with its owner's username",
+      "location": {
+        "file": "api_views/books.py",
+        "line": 12,
+        "parent_symbol": "get_all_books",
+        "origin_file": ".guardlink/annotations/api_views/books.py.gal",
+        "origin_line": 2,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "get_all_books",
+          "start_line": 12,
+          "end_line": 14,
+          "hash": "sha256-v1:3a2bbd9aa6a2492c0b787f9ae78bfd77b955f883c2e00f760cfdbcff973694e9"
+        }
+      }
+    },
+    {
+      "source": "#books",
+      "target": "#api",
+      "mechanism": "Book.json",
+      "route": null,
+      "description": "book_title and owner username only; secret_content is not included",
+      "location": {
+        "file": "api_views/books.py",
+        "line": 12,
+        "parent_symbol": "get_all_books",
+        "origin_file": ".guardlink/annotations/api_views/books.py.gal",
+        "origin_line": 3,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "get_all_books",
+          "start_line": 12,
+          "end_line": 14,
+          "hash": "sha256-v1:3a2bbd9aa6a2492c0b787f9ae78bfd77b955f883c2e00f760cfdbcff973694e9"
+        }
+      }
+    },
+    {
+      "source": "#client",
+      "target": "#api",
+      "mechanism": "POST./books/v1",
+      "route": {
+        "method": "POST",
+        "path": "/books/v1"
+      },
+      "description": "Bearer token required (token_validator, 401 on error); JSON body checked against add_book_schema",
+      "location": {
+        "file": "api_views/books.py",
+        "line": 17,
+        "parent_symbol": "add_new_book",
+        "origin_file": ".guardlink/annotations/api_views/books.py.gal",
+        "origin_line": 6,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "add_new_book",
+          "start_line": 17,
+          "end_line": 42,
+          "hash": "sha256-v1:6b04791756d232407580b2d057213610170adf80aa9e745cfd5104cccaaab00d"
+        }
+      }
+    },
+    {
+      "source": "#api",
+      "target": "#books",
+      "mechanism": "db.session.add",
+      "route": null,
+      "description": "Stores book_title and secret_content owned by the token subject",
+      "location": {
+        "file": "api_views/books.py",
+        "line": 17,
+        "parent_symbol": "add_new_book",
+        "origin_file": ".guardlink/annotations/api_views/books.py.gal",
+        "origin_line": 7,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "add_new_book",
+          "start_line": 17,
+          "end_line": 42,
+          "hash": "sha256-v1:6b04791756d232407580b2d057213610170adf80aa9e745cfd5104cccaaab00d"
+        }
+      }
+    },
+    {
+      "source": "#client",
+      "target": "#api",
+      "mechanism": "GET./books/v1/{book_title}",
+      "route": {
+        "method": "GET",
+        "path": "/books/v1/{book_title}"
+      },
+      "description": "Bearer token required, then the path title selects the book",
+      "location": {
+        "file": "api_views/books.py",
+        "line": 45,
+        "parent_symbol": "get_by_title",
+        "origin_file": ".guardlink/annotations/api_views/books.py.gal",
+        "origin_line": 10,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "get_by_title",
+          "start_line": 45,
+          "end_line": 72,
+          "hash": "sha256-v1:24ac36e3caf7098ab8fee9a1bf9bb247bb90e6e5a734e306bbfe5435379f8116"
+        }
+      }
+    },
+    {
+      "source": "#books",
+      "target": "#client",
+      "mechanism": "json",
+      "route": null,
+      "description": "book_title, secret_content and owner username",
+      "location": {
+        "file": "api_views/books.py",
+        "line": 45,
+        "parent_symbol": "get_by_title",
+        "origin_file": ".guardlink/annotations/api_views/books.py.gal",
+        "origin_line": 11,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "get_by_title",
+          "start_line": 45,
+          "end_line": 72,
+          "hash": "sha256-v1:24ac36e3caf7098ab8fee9a1bf9bb247bb90e6e5a734e306bbfe5435379f8116"
+        }
+      }
+    },
+    {
+      "source": "#client",
+      "target": "#api",
+      "mechanism": "GET./createdb",
+      "route": {
+        "method": "GET",
+        "path": "/createdb"
+      },
+      "description": "No token check; openapi3.yml declares no security for this route",
+      "location": {
+        "file": "api_views/main.py",
+        "line": 6,
+        "parent_symbol": "populate_db",
+        "origin_file": ".guardlink/annotations/api_views/main.py.gal",
+        "origin_line": 2,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "populate_db",
+          "start_line": 6,
+          "end_line": 12,
+          "hash": "sha256-v1:44ec64420578aa1fc224986e46f3c9f95040678fbae20af9ea3359f02e4bb000"
+        }
+      }
+    },
+    {
+      "source": "#api",
+      "target": "#users",
+      "mechanism": "db.drop_all",
+      "route": null,
+      "description": "Drops every table, recreates them and reseeds the default accounts",
+      "location": {
+        "file": "api_views/main.py",
+        "line": 6,
+        "parent_symbol": "populate_db",
+        "origin_file": ".guardlink/annotations/api_views/main.py.gal",
+        "origin_line": 3,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "populate_db",
+          "start_line": 6,
+          "end_line": 12,
+          "hash": "sha256-v1:44ec64420578aa1fc224986e46f3c9f95040678fbae20af9ea3359f02e4bb000"
+        }
+      }
+    },
+    {
+      "source": "#client",
+      "target": "#api",
+      "mechanism": "GET./",
+      "route": {
+        "method": "GET",
+        "path": "/"
+      },
+      "description": "Public banner",
+      "location": {
+        "file": "api_views/main.py",
+        "line": 14,
+        "parent_symbol": "basic",
+        "origin_file": ".guardlink/annotations/api_views/main.py.gal",
+        "origin_line": 8,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "basic",
+          "start_line": 14,
+          "end_line": 19,
+          "hash": "sha256-v1:646077c46f63b60ccf68462429943b83f7e000adda41c856a0f1a4803b6d423d"
+        }
+      }
+    },
+    {
+      "source": "#client",
+      "target": "#api",
+      "mechanism": "GET./users/v1",
+      "route": {
+        "method": "GET",
+        "path": "/users/v1"
+      },
+      "description": "Public basic-information list documented upstream",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 23,
+        "parent_symbol": "get_all_users",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 6,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "get_all_users",
+          "start_line": 19,
+          "end_line": 21,
+          "hash": "sha256-v1:158e2ecf1b10d51df1a4d0025e5e9986de775359a2151103fc7a5f8906e147f9"
+        }
+      }
+    },
+    {
+      "source": "#api",
+      "target": "#users",
+      "mechanism": "sqlalchemy",
+      "route": null,
+      "description": "Read synthetic user records",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 23,
+        "parent_symbol": "get_all_users",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 7,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "get_all_users",
+          "start_line": 19,
+          "end_line": 21,
+          "hash": "sha256-v1:158e2ecf1b10d51df1a4d0025e5e9986de775359a2151103fc7a5f8906e147f9"
+        }
+      }
+    },
+    {
+      "source": "#client",
+      "target": "#api",
+      "mechanism": "GET./users/v1/_debug",
+      "route": {
+        "method": "GET",
+        "path": "/users/v1/_debug"
+      },
+      "description": "No token check; openapi3.yml declares no security for this route",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 24,
+        "parent_symbol": "debug",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 11,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "debug",
+          "start_line": 24,
+          "end_line": 26,
+          "hash": "sha256-v1:8cfca4fd17e4187b7096bb38dce385b95be0d87aa96abccd78227c532bd20c8e"
+        }
+      }
+    },
+    {
+      "source": "#users",
+      "target": "#api",
+      "mechanism": "User.get_all_users_debug",
+      "route": null,
+      "description": "json_debug rows: username, password, email, admin",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 24,
+        "parent_symbol": "debug",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 12,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "debug",
+          "start_line": 24,
+          "end_line": 26,
+          "hash": "sha256-v1:8cfca4fd17e4187b7096bb38dce385b95be0d87aa96abccd78227c532bd20c8e"
+        }
+      }
+    },
+    {
+      "source": "#client",
+      "target": "#api",
+      "mechanism": "GET./me",
+      "route": {
+        "method": "GET",
+        "path": "/me"
+      },
+      "description": "Bearer token required; returns the caller's own username, email and admin flag",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 28,
+        "parent_symbol": "me",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 17,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "me",
+          "start_line": 28,
+          "end_line": 42,
+          "hash": "sha256-v1:419d74453a5d4eb719bf8f94e32f6d7dab1c45e7606d1aac106d4baef85c3754"
+        }
+      }
+    },
+    {
+      "source": "#client",
+      "target": "#api",
+      "mechanism": "GET./users/v1/{username}",
+      "route": {
+        "method": "GET",
+        "path": "/users/v1/{username}"
+      },
+      "description": "Unauthenticated; path parameter passed straight to User.get_user",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 45,
+        "parent_symbol": "get_by_username",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 21,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "get_by_username",
+          "start_line": 45,
+          "end_line": 49,
+          "hash": "sha256-v1:f235a1890866bce225771493cc4015c8662246d73f1dced3ce3fd36093c598d2"
+        }
+      }
+    },
+    {
+      "source": "#api",
+      "target": "#users",
+      "mechanism": "User.get_user",
+      "route": null,
+      "description": "Raw SQL built from the path parameter (see models/user_model.py get_user)",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 45,
+        "parent_symbol": "get_by_username",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 22,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "get_by_username",
+          "start_line": 45,
+          "end_line": 49,
+          "hash": "sha256-v1:f235a1890866bce225771493cc4015c8662246d73f1dced3ce3fd36093c598d2"
+        }
+      }
+    },
+    {
+      "source": "#client",
+      "target": "#api",
+      "mechanism": "POST./users/v1/register",
+      "route": {
+        "method": "POST",
+        "path": "/users/v1/register"
+      },
+      "description": "Unauthenticated JSON body: username, password, email, optional admin",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 52,
+        "parent_symbol": "register_user",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 26,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "register_user",
+          "start_line": 52,
+          "end_line": 82,
+          "hash": "sha256-v1:9e0777833527507b07070453b5b38244a777a55293ffa8fcd06d0a570fc8a859"
+        }
+      }
+    },
+    {
+      "source": "#api",
+      "target": "#users",
+      "mechanism": "db.session.add",
+      "route": null,
+      "description": "Creates a user row with the caller-supplied fields",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 52,
+        "parent_symbol": "register_user",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 27,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "register_user",
+          "start_line": 52,
+          "end_line": 82,
+          "hash": "sha256-v1:9e0777833527507b07070453b5b38244a777a55293ffa8fcd06d0a570fc8a859"
+        }
+      }
+    },
+    {
+      "source": "#client",
+      "target": "#auth",
+      "mechanism": "POST./users/v1/login",
+      "route": {
+        "method": "POST",
+        "path": "/users/v1/login"
+      },
+      "description": "Unauthenticated username and password",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 85,
+        "parent_symbol": "login_user",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 32,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "login_user",
+          "start_line": 85,
+          "end_line": 114,
+          "hash": "sha256-v1:ba594668f25abae7e8df27491c3294d9e6cdbcb073a29e5f0fe990d9f89ec6c8"
+        }
+      }
+    },
+    {
+      "source": "#auth",
+      "target": "#client",
+      "mechanism": "auth_token",
+      "route": null,
+      "description": "HS256 JWT signed with the config SECRET_KEY",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 85,
+        "parent_symbol": "login_user",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 33,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "login_user",
+          "start_line": 85,
+          "end_line": 114,
+          "hash": "sha256-v1:ba594668f25abae7e8df27491c3294d9e6cdbcb073a29e5f0fe990d9f89ec6c8"
+        }
+      }
+    },
+    {
+      "source": "#client",
+      "target": "#api",
+      "mechanism": "PUT./users/v1/{username}/email",
+      "route": {
+        "method": "PUT",
+        "path": "/users/v1/{username}/email"
+      },
+      "description": "Bearer token required; updates the token subject's own email, ignoring the path username",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 132,
+        "parent_symbol": "update_email",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 42,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "update_email",
+          "start_line": 132,
+          "end_line": 176,
+          "hash": "sha256-v1:b8008fd184f69b7074e1e2f62d6c48bf613d12ae1b1d92d09e33314a5dca802a"
+        }
+      }
+    },
+    {
+      "source": "#client",
+      "target": "#api",
+      "mechanism": "PUT./users/v1/{username}/password",
+      "route": {
+        "method": "PUT",
+        "path": "/users/v1/{username}/password"
+      },
+      "description": "Bearer token required, then the path username selects the row",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 179,
+        "parent_symbol": "update_password",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 47,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "update_password",
+          "start_line": 179,
+          "end_line": 203,
+          "hash": "sha256-v1:0ed1ec529f1696536c014fd451b04b6fc3b6cdd30c90a83a6133ba3b5d35d3a7"
+        }
+      }
+    },
+    {
+      "source": "#api",
+      "target": "#users",
+      "mechanism": "db.session.commit",
+      "route": null,
+      "description": "Writes the new password in clear text",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 179,
+        "parent_symbol": "update_password",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 48,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "update_password",
+          "start_line": 179,
+          "end_line": 203,
+          "hash": "sha256-v1:0ed1ec529f1696536c014fd451b04b6fc3b6cdd30c90a83a6133ba3b5d35d3a7"
+        }
+      }
+    },
+    {
+      "source": "#client",
+      "target": "#api",
+      "mechanism": "DELETE./users/v1/{username}",
+      "route": {
+        "method": "DELETE",
+        "path": "/users/v1/{username}"
+      },
+      "description": "Bearer token required",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 206,
+        "parent_symbol": "delete_user",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 53,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "delete_user",
+          "start_line": 206,
+          "end_line": 222,
+          "hash": "sha256-v1:949c912a7ec7cf597108e432fe7a8a472d7a9be27836bdeb1893e20e718a78cc"
+        }
+      }
+    },
+    {
+      "source": "#api",
+      "target": "#users",
+      "mechanism": "sqlite",
+      "route": null,
+      "description": "Single SQLite file database/database.db holds users and books",
+      "location": {
+        "file": "config.py",
+        "line": 9,
+        "parent_symbol": "SQLALCHEMY_DATABASE_URI",
+        "origin_file": ".guardlink/annotations/config.py.gal",
+        "origin_line": 2,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 28,
+          "hash": "sha256-v1:d86b2169f1d57bb7f1a49341d3f9821a5d1ec7eb29174796d5cee87d982c408a",
+          "reason": "no-sibling"
+        }
+      }
+    },
+    {
+      "source": "#api",
+      "target": "#books",
+      "mechanism": "sqlalchemy",
+      "route": null,
+      "description": "books table: unique book_title, secret_content, owning user_id",
+      "location": {
+        "file": "models/books_model.py",
+        "line": 6,
+        "parent_symbol": "Book",
+        "origin_file": ".guardlink/annotations/models/books_model.py.gal",
+        "origin_line": 3,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "Book",
+          "start_line": 6,
+          "end_line": 28,
+          "hash": "sha256-v1:f082676116aafe2019ea4b9aee0ac127cab29d36eb0bb508fdc01d87dbcf1ffa"
+        }
+      }
+    },
+    {
+      "source": "#books",
+      "target": "#api",
+      "mechanism": "Book.json",
+      "route": null,
+      "description": "Every book title with its owner's username; no secret_content",
+      "location": {
+        "file": "models/books_model.py",
+        "line": 27,
+        "parent_symbol": "get_all_books",
+        "origin_file": ".guardlink/annotations/models/books_model.py.gal",
+        "origin_line": 7,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "get_all_books",
+          "start_line": 27,
+          "end_line": 28,
+          "hash": "sha256-v1:16e35cde84e4d55250fe2cab56f10c2ec012053ef784d35fca86dd1a9d918b43"
+        }
+      }
+    },
+    {
+      "source": "#api",
+      "target": "#users",
+      "mechanism": "sqlalchemy",
+      "route": null,
+      "description": "users table: id, username, password, email, admin",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 11,
+        "parent_symbol": "User",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 2,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "User",
+          "start_line": 11,
+          "end_line": 101,
+          "hash": "sha256-v1:941904b930adb6fff4650b447e08669b97118d0f55eccd0cd86c80ad31ff4f52"
+        }
+      }
+    },
+    {
+      "source": "#config",
+      "target": "#auth",
+      "mechanism": "SECRET_KEY",
+      "route": null,
+      "description": "Signs sub, iat and exp with HS256 using vuln_app.app.config SECRET_KEY",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 30,
+        "parent_symbol": "encode_auth_token",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 7,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "encode_auth_token",
+          "start_line": 30,
+          "end_line": 43,
+          "hash": "sha256-v1:d6beb6829e0fd760e594d803b2920d3bd27ad5e54fe2ab13d118f12932f9f02d"
+        }
+      }
+    },
+    {
+      "source": "#users",
+      "target": "#api",
+      "mechanism": "json",
+      "route": null,
+      "description": "Debug serializer includes synthetic password and email fields",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 60,
+        "parent_symbol": "json_debug",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 16,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "json_debug",
+          "start_line": 58,
+          "end_line": 59,
+          "hash": "sha256-v1:e4a0f5844f538889f9443599597c228e266a3289709fa26056d0f064a54b250d"
+        }
+      }
+    },
+    {
+      "source": "#api",
+      "target": "#users",
+      "mechanism": "db.session.execute",
+      "route": null,
+      "description": "Raw text() query built with an f-string",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 70,
+        "parent_symbol": "get_user",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 20,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "get_user",
+          "start_line": 70,
+          "end_line": 81,
+          "hash": "sha256-v1:80feffc89ef00aaba473f7d84dd5a4519fbe5c5beb55fa00f66271fd4a713e3e"
+        }
+      }
+    },
+    {
+      "source": "#api",
+      "target": "#users",
+      "mechanism": "sqlalchemy",
+      "route": null,
+      "description": "Deletes by username; callers must enforce #admin-auth (api_views/users.py delete_user does)",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 92,
+        "parent_symbol": "delete_user",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 28,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "delete_user",
+          "start_line": 92,
+          "end_line": 95,
+          "hash": "sha256-v1:94a2c223705166c9484d7de769a3680e9a7154c1a54dedb57fa26b3b77adb772"
+        }
+      }
+    }
+  ],
+  "boundaries": [
+    {
+      "asset_a": "#client",
+      "asset_b": "#api",
+      "id": "api-boundary",
+      "directed": true,
+      "description": "Caller controls HTTP requests",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 23,
+        "parent_symbol": "get_all_users",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 8,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "get_all_users",
+          "start_line": 19,
+          "end_line": 21,
+          "hash": "sha256-v1:158e2ecf1b10d51df1a4d0025e5e9986de775359a2151103fc7a5f8906e147f9"
+        }
+      }
+    }
+  ],
+  "validations": [],
+  "audits": [
+    {
+      "asset": "#books",
+      "description": "Filter by user=resp['sub'] as the vuln=0 branch does; upstream training bug (intent.md INT-1)",
+      "location": {
+        "file": "api_views/books.py",
+        "line": 45,
+        "parent_symbol": "get_by_title",
+        "origin_file": ".guardlink/annotations/api_views/books.py.gal",
+        "origin_line": 13,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "get_by_title",
+          "start_line": 45,
+          "end_line": 72,
+          "hash": "sha256-v1:24ac36e3caf7098ab8fee9a1bf9bb247bb90e6e5a734e306bbfe5435379f8116"
+        }
+      }
+    },
+    {
+      "asset": "#users",
+      "description": "Remove /createdb from the served API or require #admin-auth; upstream training convenience (intent.md INT-1)",
+      "location": {
+        "file": "api_views/main.py",
+        "line": 6,
+        "parent_symbol": "populate_db",
+        "origin_file": ".guardlink/annotations/api_views/main.py.gal",
+        "origin_line": 5,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "populate_db",
+          "start_line": 6,
+          "end_line": 12,
+          "hash": "sha256-v1:44ec64420578aa1fc224986e46f3c9f95040678fbae20af9ea3359f02e4bb000"
+        }
+      }
+    },
+    {
+      "asset": "#api",
+      "description": "Build error bodies with json.dumps instead of string concatenation",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 12,
+        "parent_symbol": "error_message_helper",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 3,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "error_message_helper",
+          "start_line": 12,
+          "end_line": 16,
+          "hash": "sha256-v1:76c9f5fefd9c206f7c72e016a62c4c1a608abfcedf784c8e9b0e2b64da7e3064"
+        }
+      }
+    },
+    {
+      "asset": "#users",
+      "description": "Remove the debug route or guard it with #admin-auth and drop password from the response; upstream training bug (intent.md INT-1)",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 24,
+        "parent_symbol": "debug",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 14,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "debug",
+          "start_line": 24,
+          "end_line": 26,
+          "hash": "sha256-v1:8cfca4fd17e4187b7096bb38dce385b95be0d87aa96abccd78227c532bd20c8e"
+        }
+      }
+    },
+    {
+      "asset": "#users",
+      "description": "Ignore admin in self-registration; set additionalProperties false in register_user_schema; upstream training bug (intent.md INT-1)",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 52,
+        "parent_symbol": "register_user",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 29,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "register_user",
+          "start_line": 52,
+          "end_line": 82,
+          "hash": "sha256-v1:9e0777833527507b07070453b5b38244a777a55293ffa8fcd06d0a570fc8a859"
+        }
+      }
+    },
+    {
+      "asset": "#auth",
+      "description": "Return one generic login failure and add rate limiting or lockout; upstream training bugs (intent.md INT-1)",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 85,
+        "parent_symbol": "login_user",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 36,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "login_user",
+          "start_line": 85,
+          "end_line": 114,
+          "hash": "sha256-v1:ba594668f25abae7e8df27491c3294d9e6cdbcb073a29e5f0fe990d9f89ec6c8"
+        }
+      }
+    },
+    {
+      "asset": "#api",
+      "description": "Replace the vulnerable regex with a linear email check; upstream training bug (intent.md INT-1)",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 132,
+        "parent_symbol": "update_email",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 44,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "update_email",
+          "start_line": 132,
+          "end_line": 176,
+          "hash": "sha256-v1:b8008fd184f69b7074e1e2f62d6c48bf613d12ae1b1d92d09e33314a5dca802a"
+        }
+      }
+    },
+    {
+      "asset": "#users",
+      "description": "Load the user from the token subject (the vuln=0 branch does) or require #admin-auth; upstream training bug (intent.md INT-1)",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 179,
+        "parent_symbol": "update_password",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 50,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "update_password",
+          "start_line": 179,
+          "end_line": 203,
+          "hash": "sha256-v1:0ed1ec529f1696536c014fd451b04b6fc3b6cdd30c90a83a6133ba3b5d35d3a7"
+        }
+      }
+    },
+    {
+      "asset": "#api",
+      "description": "Never enable debug outside local development; serve with a production WSGI server",
+      "location": {
+        "file": "app.py",
+        "line": 17,
+        "parent_symbol": "__main__",
+        "origin_file": ".guardlink/annotations/app.py.gal",
+        "origin_line": 6,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 18,
+          "hash": "sha256-v1:ea90ec8a6b25c6b963525ff78b3a6fbabd4d85475b8acff4dc1b1f66aaf50c3c",
+          "reason": "no-sibling"
+        }
+      }
+    },
+    {
+      "asset": "#auth",
+      "description": "Load a long random signing key from the environment or a secret store and rotate it",
+      "location": {
+        "file": "config.py",
+        "line": 13,
+        "parent_symbol": "SECRET_KEY",
+        "origin_file": ".guardlink/annotations/config.py.gal",
+        "origin_line": 7,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 28,
+          "hash": "sha256-v1:d86b2169f1d57bb7f1a49341d3f9821a5d1ec7eb29174796d5cee87d982c408a",
+          "reason": "no-sibling"
+        }
+      }
+    },
+    {
+      "asset": "#users",
+      "description": "Store a salted slow hash (bcrypt/argon2) and compare with a constant-time verify; upstream training bug (intent.md INT-1)",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 11,
+        "parent_symbol": "User",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 4,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "User",
+          "start_line": 11,
+          "end_line": 101,
+          "hash": "sha256-v1:941904b930adb6fff4650b447e08669b97118d0f55eccd0cd86c80ad31ff4f52"
+        }
+      }
+    },
+    {
+      "asset": "#users",
+      "description": "Existing intentionally vulnerable upstream debug routes are outside the new export test",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 60,
+        "parent_symbol": "json_debug",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 17,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "json_debug",
+          "start_line": 58,
+          "end_line": 59,
+          "hash": "sha256-v1:e4a0f5844f538889f9443599597c228e266a3289709fa26056d0f064a54b250d"
+        }
+      }
+    },
+    {
+      "asset": "#users",
+      "description": "Use the ORM filter_by branch or a bound parameter; upstream training bug (intent.md INT-1)",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 70,
+        "parent_symbol": "get_user",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 22,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "get_user",
+          "start_line": 70,
+          "end_line": 81,
+          "hash": "sha256-v1:80feffc89ef00aaba473f7d84dd5a4519fbe5c5beb55fa00f66271fd4a713e3e"
+        }
+      }
+    },
+    {
+      "asset": "#users",
+      "description": "Seed random per-deployment passwords or none; upstream training fixture (intent.md INT-1)",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 98,
+        "parent_symbol": "init_db_users",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 32,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "init_db_users",
+          "start_line": 98,
+          "end_line": 101,
+          "hash": "sha256-v1:bbcf4fb2373ff3afd902aafc8c899e8eae2c06ac8317203d1cf0045c3deb5c8c"
+        }
+      }
+    }
+  ],
+  "ownership": [],
+  "data_handling": [
+    {
+      "classification": "secrets",
+      "asset": "#config",
+      "location": {
+        "file": "config.py",
+        "line": 13,
+        "parent_symbol": "SECRET_KEY",
+        "origin_file": ".guardlink/annotations/config.py.gal",
+        "origin_line": 5,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 28,
+          "hash": "sha256-v1:d86b2169f1d57bb7f1a49341d3f9821a5d1ec7eb29174796d5cee87d982c408a",
+          "reason": "no-sibling"
+        }
+      }
+    },
+    {
+      "classification": "secrets",
+      "asset": "#books",
+      "location": {
+        "file": "models/books_model.py",
+        "line": 6,
+        "parent_symbol": "Book",
+        "origin_file": ".guardlink/annotations/models/books_model.py.gal",
+        "origin_line": 2,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "Book",
+          "start_line": 6,
+          "end_line": 28,
+          "hash": "sha256-v1:f082676116aafe2019ea4b9aee0ac127cab29d36eb0bb508fdc01d87dbcf1ffa"
+        }
+      }
+    },
+    {
+      "classification": "secrets",
+      "asset": "#users",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 60,
+        "parent_symbol": "json_debug",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 14,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "json_debug",
+          "start_line": 58,
+          "end_line": 59,
+          "hash": "sha256-v1:e4a0f5844f538889f9443599597c228e266a3289709fa26056d0f064a54b250d"
+        }
+      }
+    },
+    {
+      "classification": "pii",
+      "asset": "#users",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 60,
+        "parent_symbol": "json_debug",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 15,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "json_debug",
+          "start_line": 58,
+          "end_line": 59,
+          "hash": "sha256-v1:e4a0f5844f538889f9443599597c228e266a3289709fa26056d0f064a54b250d"
+        }
+      }
+    }
+  ],
+  "assumptions": [],
+  "shields": [],
+  "features": [],
+  "comments": [
+    {
+      "description": "Empty package marker: no code, no security behaviour. Handlers live in main.py, users.py and books.py",
+      "location": {
+        "file": "api_views/__init__.py",
+        "line": 1,
+        "parent_symbol": null,
+        "origin_file": ".guardlink/annotations/api_views/__init__.py.gal",
+        "origin_line": 2,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 1,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "no-sibling"
+        }
+      }
+    },
+    {
+      "description": "Type-only schemas: no additionalProperties false, no length or format limits. register_user_schema therefore lets an admin field through (feeds #mass-assignment in users.py register_user) and update_email_schema lets any length reach the ReDoS regex",
+      "location": {
+        "file": "api_views/json_schemas.py",
+        "line": 1,
+        "parent_symbol": "register_user_schema",
+        "origin_file": ".guardlink/annotations/api_views/json_schemas.py.gal",
+        "origin_line": 2,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 36,
+          "hash": "sha256-v1:89bdb3614a2134e250a42bf002adf16b54eb5f4827c37d8190ffda6550c250ca",
+          "reason": "no-sibling"
+        }
+      }
+    },
+    {
+      "description": "Returns the vulnerable flag to any caller: tells an attacker which branches are live. Information only",
+      "location": {
+        "file": "api_views/main.py",
+        "line": 14,
+        "parent_symbol": "basic",
+        "origin_file": ".guardlink/annotations/api_views/main.py.gal",
+        "origin_line": 9,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "basic",
+          "start_line": 14,
+          "end_line": 19,
+          "hash": "sha256-v1:646077c46f63b60ccf68462429943b83f7e000adda41c856a0f1a4803b6d423d"
+        }
+      }
+    },
+    {
+      "description": "me() calls token_validator and returns 401 on error, then reads only the token subject's own row",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 28,
+        "parent_symbol": "me",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 18,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "me",
+          "start_line": 28,
+          "end_line": 42,
+          "hash": "sha256-v1:419d74453a5d4eb719bf8f94e32f6d7dab1c45e7606d1aac106d4baef85c3754"
+        }
+      }
+    },
+    {
+      "description": "Entry point for the #sqli exposure recorded on User.get_user; also answers 404 vs 200, confirming which usernames exist",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 45,
+        "parent_symbol": "get_by_username",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 23,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "get_by_username",
+          "start_line": 45,
+          "end_line": 49,
+          "hash": "sha256-v1:f235a1890866bce225771493cc4015c8662246d73f1dced3ce3fd36093c598d2"
+        }
+      }
+    },
+    {
+      "description": "#token-auth entry: splits the Bearer header and hands the token to User.decode_auth_token; any error dict makes callers return 401. Its strength is bounded by #weak-jwt-key in config.py",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 117,
+        "parent_symbol": "token_validator",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 39,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "token_validator",
+          "start_line": 117,
+          "end_line": 129,
+          "hash": "sha256-v1:936d12b52c68b9236df793d9d6245e41a12a8998276ea29ae79915f8e8e8d33d"
+        }
+      }
+    },
+    {
+      "description": "The admin check holds only while tokens cannot be forged: #weak-jwt-key lets anyone mint an admin token. Non-admins get 401 where 403 would be correct",
+      "location": {
+        "file": "api_views/users.py",
+        "line": 206,
+        "parent_symbol": "delete_user",
+        "origin_file": ".guardlink/annotations/api_views/users.py.gal",
+        "origin_line": 55,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "delete_user",
+          "start_line": 206,
+          "end_line": 222,
+          "hash": "sha256-v1:949c912a7ec7cf597108e432fe7a8a472d7a9be27836bdeb1893e20e718a78cc"
+        }
+      }
+    },
+    {
+      "description": "vulnerable env var (default 1) switches every 'if vuln' branch in api_views and models; the lab runs vulnerable=1, so the vuln branches are the live code",
+      "location": {
+        "file": "app.py",
+        "line": 9,
+        "parent_symbol": "vuln",
+        "origin_file": ".guardlink/annotations/app.py.gal",
+        "origin_line": 2,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 18,
+          "hash": "sha256-v1:ea90ec8a6b25c6b963525ff78b3a6fbabd4d85475b8acff4dc1b1f66aaf50c3c",
+          "reason": "no-sibling"
+        }
+      }
+    },
+    {
+      "description": "Maps Connexion ProblemException to {status, message} JSON with the error status; built with jsonify, so it escapes correctly unlike error_message_helper",
+      "location": {
+        "file": "config.py",
+        "line": 17,
+        "parent_symbol": "custom_problem_handler",
+        "origin_file": ".guardlink/annotations/config.py.gal",
+        "origin_line": 10,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "custom_problem_handler",
+          "start_line": 17,
+          "end_line": 24,
+          "hash": "sha256-v1:2ce988eb6844772f197c59f6b8cc0b86d94fff518a8d1587353a2df2f0fa7f3e"
+        }
+      }
+    },
+    {
+      "description": "Empty package marker: no code, no security behaviour. Models live in user_model.py and books_model.py",
+      "location": {
+        "file": "models/__init__.py",
+        "line": 1,
+        "parent_symbol": null,
+        "origin_file": ".guardlink/annotations/models/__init__.py.gal",
+        "origin_line": 2,
+        "anchor": {
+          "scope": "file",
+          "symbol": null,
+          "start_line": 1,
+          "end_line": 1,
+          "hash": "sha256-v1:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "reason": "no-sibling"
+        }
+      }
+    },
+    {
+      "description": "book_title is globally unique, which makes titles usable as guessable object keys for #bola in api_views/books.py get_by_title",
+      "location": {
+        "file": "models/books_model.py",
+        "line": 6,
+        "parent_symbol": "Book",
+        "origin_file": ".guardlink/annotations/models/books_model.py.gal",
+        "origin_line": 4,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "Book",
+          "start_line": 6,
+          "end_line": 28,
+          "hash": "sha256-v1:f082676116aafe2019ea4b9aee0ac127cab29d36eb0bb508fdc01d87dbcf1ffa"
+        }
+      }
+    },
+    {
+      "description": "Token lifetime comes from tokentimetolive (60 s upstream, 3600 s in the lab)",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 30,
+        "parent_symbol": "encode_auth_token",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 8,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "encode_auth_token",
+          "start_line": 30,
+          "end_line": 43,
+          "hash": "sha256-v1:d6beb6829e0fd760e594d803b2920d3bd27ad5e54fe2ab13d118f12932f9f02d"
+        }
+      }
+    },
+    {
+      "description": "#token-auth core: jwt.decode with algorithms=['HS256'] pins the algorithm (no alg=none) and checks exp; returns an error dict on expiry or bad signature. Defeated by #weak-jwt-key, not by this code",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 46,
+        "parent_symbol": "decode_auth_token",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 11,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "decode_auth_token",
+          "start_line": 46,
+          "end_line": 53,
+          "hash": "sha256-v1:5cfe1f96cd7334c83413d7d43ef7ed71765e048cab2b8f9ecf86a22e64df402a"
+        }
+      }
+    },
+    {
+      "description": "randrange(100) only suffixes seeded demo book titles; it protects nothing, so SAST's insecure-random lead here is a false positive",
+      "location": {
+        "file": "models/user_model.py",
+        "line": 84,
+        "parent_symbol": "register_user",
+        "origin_file": ".guardlink/annotations/models/user_model.py.gal",
+        "origin_line": 25,
+        "anchor": {
+          "scope": "symbol",
+          "symbol": "register_user",
+          "start_line": 84,
+          "end_line": 89,
+          "hash": "sha256-v1:7f3bb568d1d6f5103bba2f4b86ff5e0a0eeb852824f117f6baec29d0d35b153f"
+        }
+      }
+    }
+  ],
+  "coverage": {
+    "annotation_count": 108,
+    "coverage_percent": 92
+  },
+  "annotation_scope": {
+    "view": "walk",
+    "excluded": [
+      {
+        "file": ".agents/skills/bravos-annotate/scripts/slice.mjs",
+        "reason": "outside-config-include",
+        "detail": "matches no .guardlink/config.json include pattern"
+      },
+      {
+        "file": ".agents/skills/bravos-env/scope.example.yaml",
+        "reason": "outside-config-include",
+        "detail": "matches no .guardlink/config.json include pattern"
+      },
+      {
+        "file": ".claude/skills/bravos-annotate/scripts/slice.mjs",
+        "reason": "outside-config-include",
+        "detail": "matches no .guardlink/config.json include pattern"
+      },
+      {
+        "file": ".claude/skills/bravos-env/scope.example.yaml",
+        "reason": "outside-config-include",
+        "detail": "matches no .guardlink/config.json include pattern"
+      },
+      {
+        "file": "docker-compose.yaml",
+        "reason": "outside-config-include",
+        "detail": "matches no .guardlink/config.json include pattern"
+      },
+      {
+        "file": "openapi_specs/openapi3.yml",
+        "reason": "outside-config-include",
+        "detail": "matches no .guardlink/config.json include pattern"
+      }
+    ]
+  },
+  "external_refs": [],
+  "agent_config": {
+    "version": 1,
+    "agent_config_hash": "sha256-v1:e80b3ef1c0966f017f005a8ea5fb200a27849ae8e204b4d501b0fb67e2f04708",
+    "semantics": {
+      "claude-code": "2026-10",
+      "cursor": "2026-10",
+      "copilot": "2026-10",
+      "codex": "2026-10",
+      "opencode": "2026-10"
+    },
+    "files": [
+      {
+        "path": ".agents/skills/bravos-annotate/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/bravos-campaign/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/bravos-cicd/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/bravos-codegraph/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/bravos-context/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/bravos-env/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/bravos-prove/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/bravos-recheck/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/bravos-report/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/bravos-resync/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/bravos-sast/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/bravos-schedule/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/bravos-ship/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/bravos-templatize/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/bravos/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/guardlink-annotate-chains/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/guardlink-annotate-coverage/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/guardlink-annotate-diff/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/guardlink-annotate-exploitable/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/guardlink-annotate-logic/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/guardlink-annotate-map/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/guardlink-annotate-verify/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/guardlink-report-audit/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/guardlink-report-executive/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/guardlink-report-pr/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".agents/skills/guardlink-translate/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/settings.json",
+        "kind": "claude-settings",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/bravos-annotate/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/bravos-campaign/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/bravos-cicd/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/bravos-codegraph/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/bravos-context/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/bravos-env/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/bravos-prove/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/bravos-recheck/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/bravos-report/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/bravos-resync/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/bravos-sast/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/bravos-schedule/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/bravos-ship/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/bravos-templatize/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/bravos/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/guardlink-annotate-chains/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/guardlink-annotate-coverage/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/guardlink-annotate-diff/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/guardlink-annotate-exploitable/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/guardlink-annotate-logic/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/guardlink-annotate-map/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/guardlink-annotate-verify/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/guardlink-report-audit/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/guardlink-report-executive/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/guardlink-report-pr/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".claude/skills/guardlink-translate/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": ".mcp.json",
+        "kind": "mcp",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": "AGENTS.md",
+        "kind": "instructions",
+        "harnesses": [
+          "codex",
+          "copilot",
+          "cursor",
+          "opencode"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": "CLAUDE.md",
+        "kind": "instructions",
+        "harnesses": [
+          "claude-code",
+          "copilot-review"
+        ],
+        "scope": "root"
+      },
+      {
+        "path": "README.md",
+        "kind": "links",
+        "harnesses": [
+          "documentation"
+        ],
+        "scope": "root"
+      }
+    ],
+    "mcp_servers": [
+      {
+        "name": "guardlink",
+        "harness": "claude-code",
+        "file": ".mcp.json",
+        "line": 3,
+        "scope": "root",
+        "transport": "stdio",
+        "launch": {
+          "command": "guardlink",
+          "args": [
+            "mcp"
+          ]
+        },
+        "credential_env": [],
+        "returns_third_party_content": false,
+        "disabled": false
+      },
+      {
+        "name": "cxg",
+        "harness": "claude-code",
+        "file": ".mcp.json",
+        "line": 9,
+        "scope": "root",
+        "transport": "stdio",
+        "launch": {
+          "command": "cxg",
+          "args": [
+            "mcp"
+          ]
+        },
+        "credential_env": [],
+        "returns_third_party_content": false,
+        "disabled": false
+      },
+      {
+        "name": "codegraph",
+        "harness": "claude-code",
+        "file": ".mcp.json",
+        "line": 15,
+        "scope": "root",
+        "transport": "stdio",
+        "launch": {
+          "command": "bravos",
+          "args": [
+            "graph",
+            "mcp"
+          ]
+        },
+        "credential_env": [],
+        "returns_third_party_content": false,
+        "disabled": false
+      }
+    ],
+    "hooks": [
+      {
+        "harness": "claude-code",
+        "event": "SessionStart",
+        "matcher": "startup|resume|clear|compact",
+        "file": ".claude/settings.json",
+        "line": 9,
+        "scope": "root",
+        "command": "node \"${CLAUDE_PROJECT_DIR}/.bravos/hooks/session-start.mjs\" --harness claude",
+        "runs": [],
+        "does": []
+      },
+      {
+        "harness": "claude-code",
+        "event": "PreToolUse",
+        "matcher": "Bash",
+        "file": ".claude/settings.json",
+        "line": 21,
+        "scope": "root",
+        "command": "node \"${CLAUDE_PROJECT_DIR}/.bravos/hooks/pre-pr.mjs\"",
+        "runs": [],
+        "does": []
+      },
+      {
+        "harness": "claude-code",
+        "event": "Stop",
+        "file": ".claude/settings.json",
+        "line": 32,
+        "scope": "root",
+        "command": "node \"${CLAUDE_PROJECT_DIR}/.bravos/hooks/autopilot.mjs\"",
+        "runs": [],
+        "does": []
+      }
+    ],
+    "instruction_files": [
+      {
+        "path": ".agents/skills/bravos-annotate/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 15076,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [
+          {
+            "path": ".agents/skills/bravos-annotate/scripts/slice.mjs",
+            "kind": "code",
+            "bytes": 7109,
+            "sha256": "sha256-v1:8c7caca711700ade31027d2e612a2e2a56776a9666dcd71e8764c174e19672af"
+          }
+        ],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/bravos-campaign/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 6041,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/bravos-cicd/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 4831,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/bravos-codegraph/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 7785,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/bravos-context/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 14669,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [
+          {
+            "path": ".agents/skills/bravos-context/intent.example.md",
+            "kind": "asset",
+            "bytes": 2892,
+            "sha256": "sha256-v1:5a025fabc2f0af27242dbd3e5564753d58a2ff16be00f4892ee187e8d1dedcbd"
+          }
+        ],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/bravos-env/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 7610,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [
+          {
+            "path": ".agents/skills/bravos-env/scope.example.yaml",
+            "kind": "asset",
+            "bytes": 2069,
+            "sha256": "sha256-v1:f9de8b7744963745676be67ac7614828898b6dffac5fd690a0777b7733683959"
+          }
+        ],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/bravos-prove/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 9458,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/bravos-recheck/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 6107,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/bravos-report/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 8533,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [
+          {
+            "path": ".agents/skills/bravos-report/assessment.md",
+            "kind": "asset",
+            "bytes": 3620,
+            "sha256": "sha256-v1:59e24db2f0f7335442fb67f2b20c331a66168f4fc3aec09e96cc2cd70c5343c9"
+          },
+          {
+            "path": ".agents/skills/bravos-report/brief.md",
+            "kind": "asset",
+            "bytes": 973,
+            "sha256": "sha256-v1:b30c142c279f3dbce37de3c2d1a894fef92991e7001e089c7a4ee2007efeb7e0"
+          },
+          {
+            "path": ".agents/skills/bravos-report/finding.md",
+            "kind": "asset",
+            "bytes": 5409,
+            "sha256": "sha256-v1:44c932c092afcbedb5cfc910f72882b23298254127011fba4e13c403e825430e"
+          },
+          {
+            "path": ".agents/skills/bravos-report/retest.md",
+            "kind": "asset",
+            "bytes": 1309,
+            "sha256": "sha256-v1:39cfc4680c73454cbdf8e6c715ac3cf211cc5903810a4b0ef3fd032d6a109e3c"
+          },
+          {
+            "path": ".agents/skills/bravos-report/style.md",
+            "kind": "asset",
+            "bytes": 3804,
+            "sha256": "sha256-v1:c99132ed63df697c26f97103397ecc40424bb19276b5a6962c25fc18e4f67a8b"
+          }
+        ],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/bravos-resync/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 5367,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/bravos-sast/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 5630,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/bravos-schedule/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 5075,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [
+          {
+            "path": ".agents/skills/bravos-schedule/loop.md",
+            "kind": "asset",
+            "bytes": 919,
+            "sha256": "sha256-v1:b110c211d9783c7ac0488aa613f68753649a0a4e569108b56827a665b931869d"
+          }
+        ],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/bravos-ship/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 8709,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/bravos-templatize/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 8866,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [
+          {
+            "path": ".agents/skills/bravos-templatize/operator-guidance.md",
+            "kind": "asset",
+            "bytes": 939,
+            "sha256": "sha256-v1:bde1ce5b4fb5d0da5271100f72d2c56ff5364f1bbd9ede95d52afa1660c3abee"
+          }
+        ],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/bravos/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 11675,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/guardlink-annotate-chains/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 6246,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/guardlink-annotate-coverage/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 6012,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/guardlink-annotate-diff/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 5800,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/guardlink-annotate-exploitable/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 6157,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/guardlink-annotate-logic/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 8258,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/guardlink-annotate-map/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 4360,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/guardlink-annotate-verify/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 6135,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/guardlink-report-audit/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 1457,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/guardlink-report-executive/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 1313,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/guardlink-report-pr/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 1705,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".agents/skills/guardlink-translate/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "codex"
+        ],
+        "scope": "root",
+        "bytes": 3245,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/bravos-annotate/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 15076,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [
+          {
+            "path": ".claude/skills/bravos-annotate/scripts/slice.mjs",
+            "kind": "code",
+            "bytes": 7109,
+            "sha256": "sha256-v1:8c7caca711700ade31027d2e612a2e2a56776a9666dcd71e8764c174e19672af"
+          }
+        ],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/bravos-campaign/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 6041,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/bravos-cicd/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 4831,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/bravos-codegraph/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 7785,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/bravos-context/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 14669,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [
+          {
+            "path": ".claude/skills/bravos-context/intent.example.md",
+            "kind": "asset",
+            "bytes": 2892,
+            "sha256": "sha256-v1:5a025fabc2f0af27242dbd3e5564753d58a2ff16be00f4892ee187e8d1dedcbd"
+          }
+        ],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/bravos-env/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 7610,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [
+          {
+            "path": ".claude/skills/bravos-env/scope.example.yaml",
+            "kind": "asset",
+            "bytes": 2069,
+            "sha256": "sha256-v1:f9de8b7744963745676be67ac7614828898b6dffac5fd690a0777b7733683959"
+          }
+        ],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/bravos-prove/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 9458,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/bravos-recheck/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 6107,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/bravos-report/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 8533,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [
+          {
+            "path": ".claude/skills/bravos-report/assessment.md",
+            "kind": "asset",
+            "bytes": 3620,
+            "sha256": "sha256-v1:59e24db2f0f7335442fb67f2b20c331a66168f4fc3aec09e96cc2cd70c5343c9"
+          },
+          {
+            "path": ".claude/skills/bravos-report/brief.md",
+            "kind": "asset",
+            "bytes": 973,
+            "sha256": "sha256-v1:b30c142c279f3dbce37de3c2d1a894fef92991e7001e089c7a4ee2007efeb7e0"
+          },
+          {
+            "path": ".claude/skills/bravos-report/finding.md",
+            "kind": "asset",
+            "bytes": 5409,
+            "sha256": "sha256-v1:44c932c092afcbedb5cfc910f72882b23298254127011fba4e13c403e825430e"
+          },
+          {
+            "path": ".claude/skills/bravos-report/retest.md",
+            "kind": "asset",
+            "bytes": 1309,
+            "sha256": "sha256-v1:39cfc4680c73454cbdf8e6c715ac3cf211cc5903810a4b0ef3fd032d6a109e3c"
+          },
+          {
+            "path": ".claude/skills/bravos-report/style.md",
+            "kind": "asset",
+            "bytes": 3804,
+            "sha256": "sha256-v1:c99132ed63df697c26f97103397ecc40424bb19276b5a6962c25fc18e4f67a8b"
+          }
+        ],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/bravos-resync/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 5367,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/bravos-sast/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 5630,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/bravos-schedule/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 5075,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [
+          {
+            "path": ".claude/skills/bravos-schedule/loop.md",
+            "kind": "asset",
+            "bytes": 919,
+            "sha256": "sha256-v1:b110c211d9783c7ac0488aa613f68753649a0a4e569108b56827a665b931869d"
+          }
+        ],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/bravos-ship/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 8709,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/bravos-templatize/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 8866,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [
+          {
+            "path": ".claude/skills/bravos-templatize/operator-guidance.md",
+            "kind": "asset",
+            "bytes": 939,
+            "sha256": "sha256-v1:bde1ce5b4fb5d0da5271100f72d2c56ff5364f1bbd9ede95d52afa1660c3abee"
+          }
+        ],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/bravos/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 11675,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/guardlink-annotate-chains/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 6246,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/guardlink-annotate-coverage/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 6012,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/guardlink-annotate-diff/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 5800,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/guardlink-annotate-exploitable/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 6157,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/guardlink-annotate-logic/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 8258,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/guardlink-annotate-map/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 4360,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/guardlink-annotate-verify/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 6135,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/guardlink-report-audit/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 1457,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/guardlink-report-executive/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 1313,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/guardlink-report-pr/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 1705,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": ".claude/skills/guardlink-translate/SKILL.md",
+        "kind": "skill",
+        "harnesses": [
+          "claude-code"
+        ],
+        "scope": "root",
+        "bytes": 3245,
+        "skill": {
+          "model_invocable": true
+        },
+        "bundled": [],
+        "hidden_unicode": []
+      },
+      {
+        "path": "AGENTS.md",
+        "kind": "instructions",
+        "harnesses": [
+          "codex",
+          "copilot",
+          "cursor",
+          "opencode"
+        ],
+        "scope": "root",
+        "bytes": 4627,
+        "guardlink_block": {
+          "line": 3,
+          "stamp": "sha256-v3:214c269eebe1ecbebab6946a2fbe6b8fcc16d1f86983d9163891a2218ae7e49f",
+          "agent_config_stamp": "sha256-v1:d58f057b76759d3224e553cdd294bbc5545942e3e8945043d0298e7c735993bb",
+          "current": false
+        },
+        "hidden_unicode": []
+      },
+      {
+        "path": "CLAUDE.md",
+        "kind": "instructions",
+        "harnesses": [
+          "claude-code",
+          "copilot-review"
+        ],
+        "scope": "root",
+        "bytes": 6084,
+        "guardlink_block": {
+          "line": 14,
+          "stamp": "sha256-v3:214c269eebe1ecbebab6946a2fbe6b8fcc16d1f86983d9163891a2218ae7e49f",
+          "agent_config_stamp": "sha256-v1:d58f057b76759d3224e553cdd294bbc5545942e3e8945043d0298e7c735993bb",
+          "current": false
+        },
+        "hidden_unicode": []
+      }
+    ],
+    "assets": [
+      {
+        "id": "#dev-workstation",
+        "description": "Developer machine: the shell, files, network and credentials of the person running the agent"
+      },
+      {
+        "id": "#developer-session",
+        "description": "The developer's session: their shell, files, tokens and network"
+      },
+      {
+        "id": "#mcp-codegraph",
+        "description": "MCP server 'codegraph' (stdio)"
+      },
+      {
+        "id": "#mcp-cxg",
+        "description": "MCP server 'cxg' (stdio)"
+      },
+      {
+        "id": "#mcp-guardlink",
+        "description": "MCP server 'guardlink' (stdio)"
+      }
+    ],
+    "denies": [],
+    "untrusted_sources": [
+      {
+        "source": ".agents/skills/bravos-annotate/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/bravos-annotate/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/bravos-campaign/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/bravos-campaign/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/bravos-cicd/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/bravos-cicd/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/bravos-codegraph/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/bravos-codegraph/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/bravos-context/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/bravos-context/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/bravos-env/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/bravos-env/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/bravos-prove/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/bravos-prove/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/bravos-recheck/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/bravos-recheck/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/bravos-report/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/bravos-report/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/bravos-resync/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/bravos-resync/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/bravos-sast/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/bravos-sast/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/bravos-schedule/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/bravos-schedule/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/bravos-ship/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/bravos-ship/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/bravos-templatize/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/bravos-templatize/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/bravos/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/bravos/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/guardlink-annotate-chains/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/guardlink-annotate-chains/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/guardlink-annotate-coverage/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/guardlink-annotate-coverage/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/guardlink-annotate-diff/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/guardlink-annotate-diff/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/guardlink-annotate-exploitable/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/guardlink-annotate-exploitable/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/guardlink-annotate-logic/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/guardlink-annotate-logic/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/guardlink-annotate-map/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/guardlink-annotate-map/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/guardlink-annotate-verify/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/guardlink-annotate-verify/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/guardlink-report-audit/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/guardlink-report-audit/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/guardlink-report-executive/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/guardlink-report-executive/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/guardlink-report-pr/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/guardlink-report-pr/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".agents/skills/guardlink-translate/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".agents/skills/guardlink-translate/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#codex"
+        ]
+      },
+      {
+        "source": ".claude/skills/bravos-annotate/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/bravos-annotate/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/bravos-campaign/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/bravos-campaign/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/bravos-cicd/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/bravos-cicd/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/bravos-codegraph/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/bravos-codegraph/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/bravos-context/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/bravos-context/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/bravos-env/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/bravos-env/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/bravos-prove/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/bravos-prove/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/bravos-recheck/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/bravos-recheck/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/bravos-report/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/bravos-report/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/bravos-resync/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/bravos-resync/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/bravos-sast/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/bravos-sast/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/bravos-schedule/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/bravos-schedule/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/bravos-ship/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/bravos-ship/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/bravos-templatize/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/bravos-templatize/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/bravos/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/bravos/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/guardlink-annotate-chains/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/guardlink-annotate-chains/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/guardlink-annotate-coverage/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/guardlink-annotate-coverage/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/guardlink-annotate-diff/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/guardlink-annotate-diff/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/guardlink-annotate-exploitable/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/guardlink-annotate-exploitable/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/guardlink-annotate-logic/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/guardlink-annotate-logic/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/guardlink-annotate-map/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/guardlink-annotate-map/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/guardlink-annotate-verify/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/guardlink-annotate-verify/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/guardlink-report-audit/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/guardlink-report-audit/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/guardlink-report-executive/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/guardlink-report-executive/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/guardlink-report-pr/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/guardlink-report-pr/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": ".claude/skills/guardlink-translate/SKILL.md",
+        "kind": "instruction-file",
+        "file": ".claude/skills/guardlink-translate/SKILL.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      },
+      {
+        "source": "AGENTS.md",
+        "kind": "instruction-file",
+        "file": "AGENTS.md",
+        "line": 1,
+        "agents": [
+          "#codex",
+          "#copilot",
+          "#cursor",
+          "#opencode"
+        ]
+      },
+      {
+        "source": "CLAUDE.md",
+        "kind": "instruction-file",
+        "file": "CLAUDE.md",
+        "line": 1,
+        "agents": [
+          "#claude-code"
+        ]
+      }
+    ],
+    "unreadable": []
+  },
+  "metadata": {
+    "schema_version": "1.1.0",
+    "guardlink_version": "2.6.0",
+    "repo": "vampi",
+    "commit_sha": null,
+    "branch": null,
+    "generated_at": "2026-12-08T04:50:49.872Z",
+    "annotation_hash": "sha256-v3:8a804456c7c3b3dd383870e350c5bb3be32a9a1edc6965608ae8d5b645d81db3",
+    "parse": {
+      "errors": 0,
+      "warnings": 0,
+      "unparsed_annotations": 0
+    }
+  },
+  "reach_analysis": {
+    "version": 1,
+    "summary": {
+      "reaches": 3,
+      "agent_reaches": 3,
+      "unentitled_reaches": 3,
+      "effects": 3,
+      "mutating_effects": 3,
+      "ungated_effects": 3,
+      "gates": 0,
+      "coding_agent_reaches": 3,
+      "unentitled_coding_agent_reaches": 3
+    },
+    "unentitled_reaches": [
+      {
+        "index": 0,
+        "claim_key": "d61a6fcb767ab9c1e90edbea8c5e4d97368c4b5315c2e158437326db36d5a361:0",
+        "file": ".mcp.json",
+        "line": 3,
+        "verb": "agents",
+        "actor": "#claude-code",
+        "agent": true,
+        "capability": "mcp.guardlink",
+        "canonical_capability": "mcp.guardlink",
+        "asset": "#mcp-guardlink",
+        "identity": null,
+        "description": "MCP server 'guardlink' (stdio: guardlink mcp); each tool call asks",
+        "origin": "agent-config",
+        "source": {
+          "harness": "claude-code",
+          "file_kind": "mcp",
+          "pointer": "/mcpServers/guardlink",
+          "raw": "guardlink",
+          "scope": "root",
+          "gated": true,
+          "loaded_when": [
+            "after-trust",
+            "headless"
+          ],
+          "semantics": {
+            "table": "claude-code@2026-10",
+            "rule": "mcp-server",
+            "doc": "https://code.claude.com/docs/en/mcp"
+          }
+        },
+        "near_misses": [],
+        "colocated_effects": []
+      },
+      {
+        "index": 1,
+        "claim_key": "a6e48e601865ace6180bb8faa3f5f43b5e4ce5eb10a81d469df3a3fab470d62f:0",
+        "file": ".mcp.json",
+        "line": 9,
+        "verb": "agents",
+        "actor": "#claude-code",
+        "agent": true,
+        "capability": "mcp.cxg",
+        "canonical_capability": "mcp.cxg",
+        "asset": "#mcp-cxg",
+        "identity": null,
+        "description": "MCP server 'cxg' (stdio: cxg mcp); each tool call asks",
+        "origin": "agent-config",
+        "source": {
+          "harness": "claude-code",
+          "file_kind": "mcp",
+          "pointer": "/mcpServers/cxg",
+          "raw": "cxg",
+          "scope": "root",
+          "gated": true,
+          "loaded_when": [
+            "after-trust",
+            "headless"
+          ],
+          "semantics": {
+            "table": "claude-code@2026-10",
+            "rule": "mcp-server",
+            "doc": "https://code.claude.com/docs/en/mcp"
+          }
+        },
+        "near_misses": [],
+        "colocated_effects": []
+      },
+      {
+        "index": 2,
+        "claim_key": "a0a573d633e36cb2fa71e5fb26b612fa5f014ba36ac119bedd9284c91c274e33:0",
+        "file": ".mcp.json",
+        "line": 15,
+        "verb": "agents",
+        "actor": "#claude-code",
+        "agent": true,
+        "capability": "mcp.codegraph",
+        "canonical_capability": "mcp.codegraph",
+        "asset": "#mcp-codegraph",
+        "identity": null,
+        "description": "MCP server 'codegraph' (stdio: bravos graph mcp); each tool call asks",
+        "origin": "agent-config",
+        "source": {
+          "harness": "claude-code",
+          "file_kind": "mcp",
+          "pointer": "/mcpServers/codegraph",
+          "raw": "codegraph",
+          "scope": "root",
+          "gated": true,
+          "loaded_when": [
+            "after-trust",
+            "headless"
+          ],
+          "semantics": {
+            "table": "claude-code@2026-10",
+            "rule": "mcp-server",
+            "doc": "https://code.claude.com/docs/en/mcp"
+          }
+        },
+        "near_misses": [],
+        "colocated_effects": []
+      }
+    ],
+    "mutating_effects": [
+      {
+        "index": 0,
+        "claim_key": "711548843bf77d411eed5c3d1cef20f0793c79889290c3b0e3febedb3559e2da:0",
+        "file": ".claude/settings.json",
+        "line": 9,
+        "effect": "execute",
+        "asset": "#dev-workstation",
+        "identity": "#developer-session",
+        "description": "SessionStart [startup|resume|clear|compact] runs `node \"${CLAUDE_PROJECT_DIR}/.bravos/hooks/session-start.mjs\" --harness claude` automatically; it does: local commands only",
+        "origin": "agent-config",
+        "source": {
+          "harness": "claude-code",
+          "file_kind": "claude-settings",
+          "pointer": "/hooks/SessionStart/0/hooks/0/command",
+          "raw": "node \"${CLAUDE_PROJECT_DIR}/.bravos/hooks/session-start.mjs\" --harness claude",
+          "scope": "root",
+          "gated": false,
+          "loaded_when": [
+            "after-trust",
+            "headless"
+          ],
+          "semantics": {
+            "table": "claude-code@2026-10",
+            "rule": "hook",
+            "admits": [
+              "arbitrary-execution"
+            ],
+            "doc": "https://code.claude.com/docs/en/hooks#workspace-trust"
+          }
+        },
+        "gated": false,
+        "gates": [],
+        "gate_near_misses": [],
+        "colocated_reaches": []
+      },
+      {
+        "index": 1,
+        "claim_key": "0002d9e746d54bb5f96d09dc3ac6c45c8646f69c7b474f34b188ccd0b917bb4d:0",
+        "file": ".claude/settings.json",
+        "line": 21,
+        "effect": "execute",
+        "asset": "#dev-workstation",
+        "identity": "#developer-session",
+        "description": "PreToolUse [Bash] runs `node \"${CLAUDE_PROJECT_DIR}/.bravos/hooks/pre-pr.mjs\"` automatically; it does: local commands only",
+        "origin": "agent-config",
+        "source": {
+          "harness": "claude-code",
+          "file_kind": "claude-settings",
+          "pointer": "/hooks/PreToolUse/0/hooks/0/command",
+          "raw": "node \"${CLAUDE_PROJECT_DIR}/.bravos/hooks/pre-pr.mjs\"",
+          "scope": "root",
+          "gated": false,
+          "loaded_when": [
+            "after-trust",
+            "headless"
+          ],
+          "semantics": {
+            "table": "claude-code@2026-10",
+            "rule": "hook",
+            "admits": [
+              "arbitrary-execution"
+            ],
+            "doc": "https://code.claude.com/docs/en/hooks#workspace-trust"
+          }
+        },
+        "gated": false,
+        "gates": [],
+        "gate_near_misses": [],
+        "colocated_reaches": []
+      },
+      {
+        "index": 2,
+        "claim_key": "e0db1033e9e7b88611b7f5cd746f5120ef79abfaacb80f0e380020a3ae5e8c91:0",
+        "file": ".claude/settings.json",
+        "line": 32,
+        "effect": "execute",
+        "asset": "#dev-workstation",
+        "identity": "#developer-session",
+        "description": "Stop runs `node \"${CLAUDE_PROJECT_DIR}/.bravos/hooks/autopilot.mjs\"` automatically; it does: local commands only",
+        "origin": "agent-config",
+        "source": {
+          "harness": "claude-code",
+          "file_kind": "claude-settings",
+          "pointer": "/hooks/Stop/0/hooks/0/command",
+          "raw": "node \"${CLAUDE_PROJECT_DIR}/.bravos/hooks/autopilot.mjs\"",
+          "scope": "root",
+          "gated": false,
+          "loaded_when": [
+            "after-trust",
+            "headless"
+          ],
+          "semantics": {
+            "table": "claude-code@2026-10",
+            "rule": "hook",
+            "admits": [
+              "arbitrary-execution"
+            ],
+            "doc": "https://code.claude.com/docs/en/hooks#workspace-trust"
+          }
+        },
+        "gated": false,
+        "gates": [],
+        "gate_near_misses": [],
+        "colocated_reaches": []
+      }
+    ]
+  },
+  "config": {
+    "security_tests_dir": "security"
+  }
+}

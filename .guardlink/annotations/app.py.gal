@@ -1,0 +1,6 @@
+@source file:app.py line:9 symbol:vuln
+@comment -- "vulnerable env var (default 1) switches every 'if vuln' branch in api_views and models; the lab runs vulnerable=1, so the vuln branches are the live code"
+
+@source file:app.py line:17 symbol:__main__
+@exposes #api to #debug-console [high] cwe:CWE-489 -- "Run as a script, app.py starts vuln_app.run(host='0.0.0.0', port=5000, debug=True); the upstream Dockerfile CMD is app.py, so the Werkzeug debugger and reloader face every caller that reaches the port. high: upstream image only; this lab's container entrypoint overrides debug=False"
+@audit #api -- "Never enable debug outside local development; serve with a production WSGI server"

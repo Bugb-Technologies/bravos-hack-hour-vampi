@@ -1,0 +1,2 @@
+@source file:api_views/json_schemas.py line:1 symbol:register_user_schema
+@comment -- "Type-only schemas: no additionalProperties false, no length or format limits. register_user_schema therefore lets an admin field through (feeds #mass-assignment in users.py register_user) and update_email_schema lets any length reach the ReDoS regex"

@@ -1,0 +1,55 @@
+@source file:api_views/users.py line:12 symbol:error_message_helper
+@exposes #api to #json-injection [low] cwe:CWE-116 -- "error_message_helper concatenates msg into a JSON string without escaping; register_user and login_user pass jsonschema exc.message, which can echo caller input, so a quote breaks the response body. low: reflected into the caller's own response only"
+@audit #api -- "Build error bodies with json.dumps instead of string concatenation"
+
+@source file:api_views/users.py line:23 symbol:get_all_users
+@flows #client -> #api via GET./users/v1 -- "Public basic-information list documented upstream"
+@flows #api -> #users via sqlalchemy -- "Read synthetic user records"
+@boundary from #client to #api (#api-boundary) -- "Caller controls HTTP requests"
+
+@source file:api_views/users.py line:24 symbol:debug
+@flows #client -> #api via GET./users/v1/_debug -- "No token check; openapi3.yml declares no security for this route"
+@flows #users -> #api via User.get_all_users_debug -- "json_debug rows: username, password, email, admin"
+@exposes #users to #excessive-data [high] cwe:CWE-213 -- "debug() returns User.get_all_users_debug() to any anonymous caller: every password and admin flag. high: unauthenticated, hands out credentials"
+@audit #users -- "Remove the debug route or guard it with #admin-auth and drop password from the response; upstream training bug (intent.md INT-1)"
+
+@source file:api_views/users.py line:28 symbol:me
+@flows #client -> #api via GET./me -- "Bearer token required; returns the caller's own username, email and admin flag"
+@comment -- "me() calls token_validator and returns 401 on error, then reads only the token subject's own row"
+
+@source file:api_views/users.py line:45 symbol:get_by_username
+@flows #client -> #api via GET./users/v1/{username} -- "Unauthenticated; path parameter passed straight to User.get_user"
+@flows #api -> #users via User.get_user -- "Raw SQL built from the path parameter (see models/user_model.py get_user)"
+@comment -- "Entry point for the #sqli exposure recorded on User.get_user; also answers 404 vs 200, confirming which usernames exist"
+
+@source file:api_views/users.py line:52 symbol:register_user
+@flows #client -> #api via POST./users/v1/register -- "Unauthenticated JSON body: username, password, email, optional admin"
+@flows #api -> #users via db.session.add -- "Creates a user row with the caller-supplied fields"
+@exposes #users to #mass-assignment [high] cwe:CWE-915 -- "With vuln=1 register_user copies request_data['admin'] into User(admin=...); register_user_schema does not forbid extra properties, so an anonymous caller registers an administrator. high: unauthenticated privilege escalation"
+@audit #users -- "Ignore admin in self-registration; set additionalProperties false in register_user_schema; upstream training bug (intent.md INT-1)"
+
+@source file:api_views/users.py line:85 symbol:login_user
+@flows #client -> #auth via POST./users/v1/login -- "Unauthenticated username and password"
+@flows #auth -> #client via auth_token -- "HS256 JWT signed with the config SECRET_KEY"
+@exposes #auth to #user-enum [medium] cwe:CWE-204 -- "With vuln=1 login_user answers 'Username does not exist' vs 'Password is not correct for the given username.', both with HTTP 200, so an anonymous caller learns which usernames exist. medium: unauthenticated, leaks identifiers not secrets"
+@exposes #auth to #brute-force [medium] cwe:CWE-307 -- "login_user has no attempt counter, delay or lockout; combined with #user-enum and the seeded weak passwords an anonymous caller can guess credentials. medium: unauthenticated, rate bounded only by the network"
+@audit #auth -- "Return one generic login failure and add rate limiting or lockout; upstream training bugs (intent.md INT-1)"
+
+@source file:api_views/users.py line:117 symbol:token_validator
+@comment -- "#token-auth entry: splits the Bearer header and hands the token to User.decode_auth_token; any error dict makes callers return 401. Its strength is bounded by #weak-jwt-key in config.py"
+
+@source file:api_views/users.py line:132 symbol:update_email
+@flows #client -> #api via PUT./users/v1/{username}/email -- "Bearer token required; updates the token subject's own email, ignoring the path username"
+@exposes #api to #redos [medium] cwe:CWE-1333 -- "With vuln=1 update_email runs re.search with nested quantifiers ([-.\\w]*[0-9a-zA-Z])* and ([0-9a-zA-Z][-\\w]*[0-9a-zA-Z]\\.)+ on the caller's email; a long near-miss string backtracks catastrophically and ties up the worker. medium: needs any signed-in account, which self-registration gives"
+@audit #api -- "Replace the vulnerable regex with a linear email check; upstream training bug (intent.md INT-1)"
+
+@source file:api_views/users.py line:179 symbol:update_password
+@flows #client -> #api via PUT./users/v1/{username}/password -- "Bearer token required, then the path username selects the row"
+@flows #api -> #users via db.session.commit -- "Writes the new password in clear text"
+@exposes #users to #pw-takeover [critical] cwe:CWE-862 -- "With vuln=1 update_password checks only that the token is valid, then loads User by the path username, not resp['sub'], and sets its password; any signed-in member resets the admin's password. critical: account takeover of every user from a self-registered account"
+@audit #users -- "Load the user from the token subject (the vuln=0 branch does) or require #admin-auth; upstream training bug (intent.md INT-1)"
+
+@source file:api_views/users.py line:206 symbol:delete_user
+@flows #client -> #api via DELETE./users/v1/{username} -- "Bearer token required"
+@mitigates #users against #unauth-user-delete using #admin-auth -- "delete_user returns 401 on a token_validator error and 'Only Admins may delete users!' unless the token subject's user.admin is true, before User.delete_user runs"
+@comment -- "The admin check holds only while tokens cannot be forged: #weak-jwt-key lets anyone mint an admin token. Non-admins get 401 where 403 would be correct"

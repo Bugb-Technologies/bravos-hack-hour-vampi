@@ -1,0 +1,28 @@
+{
+  "version": "1.1.0",
+  "project": "vampi",
+  "language": "python",
+  "annotation_mode": "external",
+  "definitions": "definitions.py",
+  "include": [
+    "**/*.py"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    ".git",
+    "__pycache__",
+    "target",
+    "vendor",
+    ".next",
+    ".bravos",
+    ".bugb"
+  ],
+  "pre_pr": [
+    {
+      "command": "node .bravos/hooks/pre-pr.mjs --check",
+      "why": "bravos pre-PR gate: blocks on lint errors and confirmed claims on changed files, lists new exposures to disclose in the PR body"
+    }
+  ]
+}

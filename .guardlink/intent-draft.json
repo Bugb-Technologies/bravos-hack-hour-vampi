@@ -1,0 +1,123 @@
+{
+  "schema": "bravos.review/v1",
+  "kind": "intent",
+  "perspective": "researcher",
+  "title": "VAmPI sprint demo intent",
+  "questions": [
+    {
+      "id": "purpose",
+      "type": "item",
+      "section": "Upstream facts",
+      "title": "A deliberately vulnerable training API",
+      "text": "VAmPI contains intentional API vulnerabilities and synthetic users.",
+      "suggested": "agree",
+      "reason": "Upstream README explicitly describes its training purpose.",
+      "sources": [
+        "README.md"
+      ],
+      "confidence": "high",
+      "folded": true
+    },
+    {
+      "id": "configuration",
+      "type": "choice",
+      "section": "Demo scope",
+      "title": "Which environment?",
+      "options": [
+        {
+          "id": "lab",
+          "label": "Disposable Docker lab on loopback"
+        },
+        {
+          "id": "hardened",
+          "label": "Hardened deployment"
+        }
+      ],
+      "suggested": "lab",
+      "reason": "The task authorizes only a local disposable target.",
+      "sources": [
+        "DEMO-FEATURE.md"
+      ],
+      "confidence": "high",
+      "mustTouch": true
+    },
+    {
+      "id": "deployment",
+      "type": "choice",
+      "section": "Demo scope",
+      "title": "Which data?",
+      "options": [
+        {
+          "id": "synthetic",
+          "label": "Synthetic VAmPI seed users only"
+        },
+        {
+          "id": "real",
+          "label": "Real user data (out of scope)"
+        }
+      ],
+      "suggested": "synthetic",
+      "reason": "No real company code or findings may appear.",
+      "sources": [
+        "DEMO-FEATURE.md"
+      ],
+      "confidence": "high",
+      "mustTouch": true
+    },
+    {
+      "id": "attackers",
+      "type": "multi",
+      "section": "Demo scope",
+      "title": "Which callers?",
+      "options": [
+        {
+          "id": "anonymous",
+          "label": "Anonymous caller"
+        },
+        {
+          "id": "admin",
+          "label": "Seeded administrator as positive control"
+        }
+      ],
+      "suggested": [
+        "anonymous",
+        "admin"
+      ],
+      "reason": "Compare anonymous access with a working authenticated control.",
+      "sources": [
+        "DEMO-FEATURE.md"
+      ],
+      "confidence": "high",
+      "mustTouch": true
+    },
+    {
+      "id": "invariant",
+      "type": "item",
+      "section": "Invariant",
+      "title": "Support export is administrator-only",
+      "text": "An anonymous caller must not receive the new support export.",
+      "suggested": "agree",
+      "reason": "The demo feature specification requires an administrator.",
+      "sources": [
+        "DEMO-FEATURE.md"
+      ],
+      "confidence": "high",
+      "mustTouch": true
+    },
+    {
+      "id": "upstream",
+      "type": "item",
+      "section": "Intended behavior",
+      "title": "Preserve the upstream training app",
+      "text": "Existing intentionally vulnerable routes remain outside this feature test.",
+      "suggested": "agree",
+      "reason": "The video demonstrates one sprint change, not a complete audit.",
+      "sources": [
+        "README.md",
+        "DEMO-FEATURE.md"
+      ],
+      "confidence": "high",
+      "mustTouch": true
+    }
+  ]
+}

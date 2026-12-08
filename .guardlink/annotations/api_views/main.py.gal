@@ -1,0 +1,9 @@
+@source file:api_views/main.py line:6 symbol:populate_db
+@flows #client -> #api via GET./createdb -- "No token check; openapi3.yml declares no security for this route"
+@flows #api -> #users via db.drop_all -- "Drops every table, recreates them and reseeds the default accounts"
+@exposes #users to #unauth-db-reset [high] cwe:CWE-306 -- "populate_db runs db.drop_all(), db.create_all() and User.init_db_users() for any anonymous GET /createdb, wiping all users and books and restoring the seeded admin password. high: unauthenticated destruction of all data"
+@audit #users -- "Remove /createdb from the served API or require #admin-auth; upstream training convenience (intent.md INT-1)"
+
+@source file:api_views/main.py line:14 symbol:basic
+@flows #client -> #api via GET./ -- "Public banner"
+@comment -- "Returns the vulnerable flag to any caller: tells an attacker which branches are live. Information only"

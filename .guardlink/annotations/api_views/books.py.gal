@@ -1,0 +1,13 @@
+@source file:api_views/books.py line:12 symbol:get_all_books
+@flows #client -> #api via GET./books/v1 -- "No token check; lists every book title with its owner's username"
+@flows #books -> #api via Book.json -- "book_title and owner username only; secret_content is not included"
+
+@source file:api_views/books.py line:17 symbol:add_new_book
+@flows #client -> #api via POST./books/v1 -- "Bearer token required (token_validator, 401 on error); JSON body checked against add_book_schema"
+@flows #api -> #books via db.session.add -- "Stores book_title and secret_content owned by the token subject"
+
+@source file:api_views/books.py line:45 symbol:get_by_title
+@flows #client -> #api via GET./books/v1/{book_title} -- "Bearer token required, then the path title selects the book"
+@flows #books -> #client via json -- "book_title, secret_content and owner username"
+@exposes #books to #bola [high] cwe:CWE-639 -- "With vuln=1 get_by_title checks only that the token is valid, then queries Book by book_title without filtering on the token's user, and returns secret_content; titles are listed publicly by GET /books/v1, so any member reads every user's secret. high: one self-registered account reads all owner-only secrets"
+@audit #books -- "Filter by user=resp['sub'] as the vuln=0 branch does; upstream training bug (intent.md INT-1)"

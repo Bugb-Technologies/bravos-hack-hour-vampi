@@ -1,0 +1,10 @@
+@source file:config.py line:9 symbol:SQLALCHEMY_DATABASE_URI
+@flows #api -> #users via sqlite -- "Single SQLite file database/database.db holds users and books"
+
+@source file:config.py line:13 symbol:SECRET_KEY
+@handles secrets on #config
+@exposes #auth to #weak-jwt-key [critical] cwe:CWE-321 -- "vuln_app.app.config['SECRET_KEY'] = 'random' is a constant in public source and is the HS256 key for encode_auth_token and decode_auth_token; anyone can forge a token with sub=admin and pass #token-auth and #admin-auth. critical: unauthenticated, defeats every token check"
+@audit #auth -- "Load a long random signing key from the environment or a secret store and rotate it"
+
+@source file:config.py line:17 symbol:custom_problem_handler
+@comment -- "Maps Connexion ProblemException to {status, message} JSON with the error status; built with jsonify, so it escapes correctly unlike error_message_helper"

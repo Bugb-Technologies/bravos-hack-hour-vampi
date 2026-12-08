@@ -1,0 +1,32 @@
+@source file:models/user_model.py line:11 symbol:User
+@flows #api -> #users via sqlalchemy -- "users table: id, username, password, email, admin"
+@exposes #users to #plaintext-passwords [high] cwe:CWE-256 -- "User.password is a plain String(128) column set directly from the request in __init__, and login_user compares it with ==; no hashing anywhere, so every read path (_debug, a SQLi dump, the support export) leaks usable passwords. high: multiplies the impact of every data leak"
+@audit #users -- "Store a salted slow hash (bcrypt/argon2) and compare with a constant-time verify; upstream training bug (intent.md INT-1)"
+
+@source file:models/user_model.py line:30 symbol:encode_auth_token
+@flows #config -> #auth via SECRET_KEY -- "Signs sub, iat and exp with HS256 using vuln_app.app.config SECRET_KEY"
+@comment -- "Token lifetime comes from tokentimetolive (60 s upstream, 3600 s in the lab)"
+
+@source file:models/user_model.py line:46 symbol:decode_auth_token
+@comment -- "#token-auth core: jwt.decode with algorithms=['HS256'] pins the algorithm (no alg=none) and checks exp; returns an error dict on expiry or bad signature. Defeated by #weak-jwt-key, not by this code"
+
+@source file:models/user_model.py line:60 symbol:json_debug
+@handles secrets on #users
+@handles pii on #users
+@flows #users -> #api via json -- "Debug serializer includes synthetic password and email fields"
+@audit #users -- "Existing intentionally vulnerable upstream debug routes are outside the new export test"
+
+@source file:models/user_model.py line:70 symbol:get_user
+@flows #api -> #users via db.session.execute -- "Raw text() query built with an f-string"
+@exposes #users to #sqli [critical] cwe:CWE-89 -- "With vuln=1 get_user builds f\"SELECT * FROM users WHERE username = '{username}'\" from the GET /users/v1/{username} path parameter and runs it via db.session.execute(text(...)); an anonymous caller injects SQL and can read the whole users table, passwords included. critical: unauthenticated, full credential dump"
+@audit #users -- "Use the ORM filter_by branch or a bound parameter; upstream training bug (intent.md INT-1)"
+
+@source file:models/user_model.py line:84 symbol:register_user
+@comment -- "randrange(100) only suffixes seeded demo book titles; it protects nothing, so SAST's insecure-random lead here is a false positive"
+
+@source file:models/user_model.py line:92 symbol:delete_user
+@flows #api -> #users via sqlalchemy -- "Deletes by username; callers must enforce #admin-auth (api_views/users.py delete_user does)"
+
+@source file:models/user_model.py line:98 symbol:init_db_users
+@exposes #users to #default-creds [high] cwe:CWE-1392 -- "init_db_users seeds name1/pass1, name2/pass2 and an admin account with password pass1 on every /createdb; anyone who reads the public upstream source logs in as administrator. high: unauthenticated admin access in any default deployment"
+@audit #users -- "Seed random per-deployment passwords or none; upstream training fixture (intent.md INT-1)"

@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "guardlink": {
+      "command": "guardlink",
+      "args": [
+        "mcp"
+      ]
+    },
+    "cxg": {
+      "command": "cxg",
+      "args": [
+        "mcp"
+      ]
+    },
+    "codegraph": {
+      "command": "bravos",
+      "args": [
+        "graph",
+        "mcp"
+      ]
+    }
+  }
+}
